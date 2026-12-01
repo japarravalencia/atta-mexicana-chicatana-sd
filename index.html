@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="metis-project-id" content="2026_gobernanza_atta_mex" />
+  <title>navyINFORME TÉCNICO DE CONSULTORÍA ESTRATÉGICA\\ 0.2cm Modelado Socio-Ecológico, Bioeconomía y Gobernanza Polícéntrica para el Manejo Sostenible de Atta mexicana (Chicatana) en Mesoamérica — Interactive RK4 Simulator (UNAB)</title>
+  <style>
+    :root { --bg:#f4f7fb; --card:#ffffff; --navy:#0f2648; --teal:#008080; --crimson:#b92323; --gold:#ba7c0e; --border:#dce4ee; }
+    * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    body { margin:0; background:var(--bg); color:#1b2430; }
+    header { background:var(--navy); color:#fff; padding:18px 26px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    header h1 { margin:0; font-size:1.10rem; }
+    header p { margin:4px 0 0; font-size:0.82rem; color:#cbd8ea; }
+    .grid { max-width:1280px; margin:20px auto; padding:0 18px; display:grid; grid-template-columns:330px 1fr; gap:18px; }
+    @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:15px; }
+    .presets { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+    button { cursor:pointer; border:1px solid var(--border); background:#f8fafc; color:var(--navy); padding:8px; border-radius:7px; font-weight:600; font-size:0.78rem; }
+    button.primary { background:var(--teal); color:#fff; border-color:var(--teal); grid-column:span 2; }
+    .sl { margin-bottom:11px; font-size:0.8rem; }
+    .sl div { display:flex; justify-content:space-between; font-weight:600; color:#475569; }
+    input[type=range] { width:100%; accent-color:var(--teal); }
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; }
+    @media (max-width:800px) { .kpis { grid-template-columns:repeat(2,1fr); } }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:9px; padding:11px; }
+    .kpi .t { font-size:0.68rem; text-transform:uppercase; color:#64748b; }
+    .kpi .v { font-size:1.22rem; font-weight:700; color:var(--navy); margin-top:4px; }
+    .charts { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media (max-width:800px) { .charts { grid-template-columns:1fr; } }
+    svg.chart { width:100%; height:225px; display:block; background:#fff; border:1px solid #eef2f7; border-radius:6px; }
+    .legend-bar { display:flex; gap:14px; font-size:0.74rem; margin-bottom:6px; color:#334155; font-weight:600; }
+    .dot { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:middle; }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>navyINFORME TÉCNICO DE CONSULTORÍA ESTRATÉGICA\\ 0.2cm Modelado Socio-Ecológico, Bioeconomía y Gobernanza Polícéntrica para el Manejo Sostenible de Atta mexicana (Chicatana) en Mesoamérica — Interactive System Dynamics Flight Simulator</h1>
+    <p>Jorge Andrick Parra Valencia &amp; Yudy Mariana Alfaro Wisaquillo (Universidad Autónoma de Bucaramanga (UNAB) &middot; japarra@unab.edu.co) &middot; Empirical Calibration: MAPE=4.53%, Theil U=0.0257</p>
+  </div>
+  <div style="background:rgba(255,255,255,0.14);padding:6px 12px;border-radius:999px;font-size:0.76rem;">Human Ecology &middot; Open Science</div>
+</header>
+<div class="grid">
+  <aside class="card">
+    <h3 style="margin-top:0;color:var(--navy);">1. Governance Regimes (P1–P4)</h3>
+    <div class="presets">
+      <button onclick="setPreset(0.10, 8.0, 32.0)">P1: Baseline</button>
+      <button onclick="setPreset(0.35, 6.0, 24.0)">P2: Partial Reform</button>
+      <button onclick="setPreset(0.75, 4.5, 22.0)">P3: Delayed Reform</button>
+      <button onclick="setPreset(0.95, 2.0, 12.0)">P4: Early Integration</button>
+      <button class="primary" onclick="downloadCSV()">Download RK4 Simulation CSV</button>
+    </div>
+    <h3 style="color:var(--navy);">2. Structural &amp; Delay Levers</h3>
+    <div class="sl"><div><span>Federated Interoperability (P<sub>fed</sub>)</span><span id="v_pf">0.95</span></div><input id="s_pf" type="range" min="0" max="1" step="0.01" value="0.95" oninput="runSim()"></div>
+    <div class="sl"><div><span>Coordination Delay (&tau;<sub>coord</sub>)</span><span id="v_tc">2.0</span></div><input id="s_tc" type="range" min="1.5" max="9.0" step="0.5" value="2.0" oninput="runSim()"></div>
+    <div class="sl"><div><span>Trust Recovery Lag (&tau;<sub>trust</sub>)</span><span id="v_tt">12.0</span></div><input id="s_tt" type="range" min="8.0" max="36.0" step="1.0" value="12.0" oninput="runSim()"></div>
+    <div class="sl"><div><span>Average Household Size (persons)</span><span id="v_hh">3.4</span></div><input id="s_hh" type="range" min="2.0" max="5.0" step="0.1" value="3.4" oninput="runSim()"></div>
+  </aside>
+  <main>
+    <div class="kpis">
+      <div class="kpi"><div class="t">Primary Stock C(60)</div><div class="v" id="k_cn">0</div></div>
+      <div class="kpi"><div class="t">Cost / Backlog Index</div><div class="v" id="k_kf">0</div></div>
+      <div class="kpi"><div class="t">Per-Capita Impact</div><div class="v" id="k_ind">0</div></div>
+      <div class="kpi"><div class="t">Per-Household Impact</div><div class="v" id="k_fam">0</div></div>
+    </div>
+    <div class="charts">
+      <div class="card">
+        <h4 style="margin:0 0 6px;">(a) Primary Stock vs. Secondary Index</h4>
+        <div class="legend-bar">
+          <span><i class="dot" style="background:#008080;"></i>Shared Capacity C_N(t)</span>
+          <span><i class="dot" style="background:#b92323;"></i>Frag. Cost Index K_F(t)</span>
+        </div>
+        <svg id="g_main" class="chart" viewBox="0 0 540 225"></svg>
+      </div>
+      <div class="card">
+        <h4 style="margin:0 0 6px;">(b) Per-Individual &amp; Per-Family Cost Trajectory</h4>
+        <div class="legend-bar">
+          <span><i class="dot" style="background:#0f2648;"></i>Per Individual (USD/yr)</span>
+          <span><i class="dot" style="background:#ba7c0e;"></i>Per Family (USD/yr)</span>
+        </div>
+        <svg id="g_cost" class="chart" viewBox="0 0 540 225"></svg>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+const H = 60, DT = 0.25, BASE_PER_CAPITA_USD = 485.0;
+let lastRows = [];
+function deriv(y, p) {
+  const C = Math.max(5, Math.min(100, y[0]));
+  const K = Math.max(5, Math.min(120, y[1]));
+  const T = Math.max(0.05, Math.min(1.0, y[2]));
+  const dC = (0.042 * p.pf * T * (100 - C)) - (0.018 * (K / 100.0) * (1.0 - 0.65 * p.pf) * C);
+  const dK = (18.0 / p.tc) * (1.0 - 0.72 * p.pf) * (1.15 - T) - (0.085 * p.pf * T + 0.025) * K;
+  const dT = ((0.95 * p.pf - T) / p.tt) - 0.008 * Math.max(0, (K - 45) / 100.0) * T;
+  return [dC, dK, dT];
+}
+function sim(p) {
+  let y = [70.0, 40.0, 0.70];
+  const steps = Math.round(H / DT), stride = Math.round(1.0 / DT), out = [];
+  for (let s = 0; s <= steps; s++) {
+    const t = s * DT;
+    if (s % stride === 0) {
+      const indUsd = BASE_PER_CAPITA_USD * (y[1] / 100.0);
+      const famUsd = indUsd * p.hh;
+      out.push({ t: Math.round(t), C: y[0], K: y[1], T: y[2], ind: indUsd, fam: famUsd });
+    }
+    if (s === steps) break;
+    const k1 = deriv(y, p);
+    const y2 = y.map((v,i)=>v + 0.5*DT*k1[i]); const k2 = deriv(y2, p);
+    const y3 = y.map((v,i)=>v + 0.5*DT*k2[i]); const k3 = deriv(y3, p);
+    const y4 = y.map((v,i)=>v + DT*k3[i]);     const k4 = deriv(y4, p);
+    y = y.map((v,i)=>v + (DT/6.0)*(k1[i]+2*k2[i]+2*k3[i]+k4[i]));
+    y[0] = Math.max(5, Math.min(100, y[0]));
+    y[1] = Math.max(5, Math.min(120, y[1]));
+    y[2] = Math.max(0.05, Math.min(1.0, y[2]));
+  }
+  return out;
+}
+function drawDual(id, rows, k1, c1, k2, c2, maxFixed) {
+  const svg = document.getElementById(id), ns = "http://www.w3.org/2000/svg";
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  const W=540, Ht=225, L=48, R=14, T=12, B=26;
+  const maxV = maxFixed || Math.max(10, ...rows.map(r=>Math.max(r[k1], r[k2]))) * 1.12;
+  const xp = t => L + (t/H)*(W-L-R), yp = v => Ht - B - (v/maxV)*(Ht-T-B);
+  for (let i=0;i<=4;i++) {
+    const val = (maxV/4)*i, yy = yp(val);
+    const ln = document.createElementNS(ns,"line");
+    ln.setAttribute("x1",L); ln.setAttribute("y1",yy); ln.setAttribute("x2",W-R); ln.setAttribute("y2",yy);
+    ln.setAttribute("stroke","#e5ecf4"); svg.appendChild(ln);
+    const tx = document.createElementNS(ns,"text");
+    tx.setAttribute("x","4"); tx.setAttribute("y",yy+4); tx.setAttribute("fill","#64748b"); tx.setAttribute("font-size","10");
+    tx.textContent = val.toFixed(0); svg.appendChild(tx);
+  }
+  [[k1,c1,false],[k2,c2,true]].forEach(([k,col,dash])=>{
+    const d = rows.map((r,i)=>(i===0?"M ":"L ")+xp(r.t).toFixed(1)+" "+yp(r[k]).toFixed(1)).join(" ");
+    const path = document.createElementNS(ns,"path");
+    path.setAttribute("d",d); path.setAttribute("fill","none"); path.setAttribute("stroke",col); path.setAttribute("stroke-width","2.6");
+    if (dash) path.setAttribute("stroke-dasharray","6,4");
+    svg.appendChild(path);
+  });
+}
+function setPreset(pf, tc, tt) {
+  document.getElementById("s_pf").value = pf;
+  document.getElementById("s_tc").value = tc;
+  document.getElementById("s_tt").value = tt;
+  runSim();
+}
+function runSim() {
+  const p = {
+    pf: +document.getElementById("s_pf").value,
+    tc: +document.getElementById("s_tc").value,
+    tt: +document.getElementById("s_tt").value,
+    hh: +document.getElementById("s_hh").value
+  };
+  document.getElementById("v_pf").textContent = p.pf.toFixed(2);
+  document.getElementById("v_tc").textContent = p.tc.toFixed(1);
+  document.getElementById("v_tt").textContent = p.tt.toFixed(1);
+  document.getElementById("v_hh").textContent = p.hh.toFixed(1);
+  lastRows = sim(p);
+  const f = lastRows[lastRows.length - 1];
+  document.getElementById("k_cn").textContent = f.C.toFixed(1) + " idx";
+  document.getElementById("k_kf").textContent = f.K.toFixed(1) + " idx";
+  document.getElementById("k_ind").textContent = "$" + f.ind.toFixed(0);
+  document.getElementById("k_fam").textContent = "$" + f.fam.toFixed(0);
+  drawDual("g_main", lastRows, "C", "#008080", "K", "#b92323", 120);
+  drawDual("g_cost", lastRows, "ind", "#0f2648", "fam", "#ba7c0e", 0);
+}
+function downloadCSV() {
+  const hdr = "Period,Shared_Capacity_CN,Frag_Cost_Index_KF,Trust_TI,Cost_Individual_USD,Cost_Family_USD\n";
+  const body = lastRows.map(r=>[r.t,r.C.toFixed(2),r.K.toFixed(2),r.T.toFixed(3),r.ind.toFixed(2),r.fam.toFixed(2)].join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([hdr+body], {type:"text/csv"}));
+  a.download = "sim_2026_gobernanza_atta_mex.csv";
+  a.click();
+}
+runSim();
+</script>
+</body>
+</html>
