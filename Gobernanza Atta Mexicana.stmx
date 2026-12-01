@@ -1,0 +1,3590 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xmile version="1.0" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0" xmlns:isee="http://iseesystems.com/XMILE">
+	<header>
+		<smile version="1.0" namespace="std, isee"/>
+		<name>Gobernanza Atta Mexicana</name>
+		<uuid>080e7883-aead-4eb0-9f52-20dbea6a4451</uuid>
+		<vendor>isee systems, inc.</vendor>
+		<product version="4.3" isee:build_number="3952" isee:saved_by_v1="true" lang="en">Stella Architect</product>
+	</header>
+	<ai_information>
+		<status verified="true" mixed="false" trusted="true" tampered="false" uses="true" analyzed="true" log_truncated="true" timestamp="1793416790" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="true" want_log="true" sampling="1" signature="5URmXoo2CUhsZnIzo+e5TKs0x0imkVolA+8AOk2l/NG3Juig/2r6i/t/tgqshAgZwD0dhV+c0XXL5aJYzPUkCg=="/>
+		<agentic_log>
+			<message type="agent_text" content="Merlin (Claude) — What can I do for you today?" is_thinking="false" agent_name="Merlin"/>
+			<message type="agent_text" content="Merlin (Claude) — What can I do for you today?" is_thinking="false" agent_name="Merlin"/>
+			<message type="agent_text" content="Merlin (Claude) — What can I do for you today?" is_thinking="false" agent_name="Merlin"/>
+			<message type="user_text" content='Merlin, necesito que reconfigures y calibres el modelo de dinámica de sistemas actual (originalmente diseñado para Atta laevigata en Santander, Colombia) para adaptarlo de forma rigurosa y con calidad de consultoría internacional a la bioeconomía y socioecología de la "Atta mexicana" (Chicatana) en México. 
+
+Mantén la estructura base de los 6 stocks (Biomasa Colonias R, Esfuerzo Recolectores E, Percepcion Precio P, Acervo Saberes TEK Kbio, Fraccion Cooperadores C, Percepcion Escasez Autoridad Pperc), pero actualiza los siguientes parámetros biofísicos, económicos, demográficos y normativos basándote en la evidencia científica disponible para Atta mexicana y realizando supuestos informados consistentes:
+
+1. RECALIBRACIÓN BIOFÍSICA Y DEMOGRÁFICA (Base: Mintzer, 2018; Vigueras et al., 2017):
+   - Ajusta la biomasa de referencia en equilibrio histórico (r_ref) a 35,000 kg (escala regional representativa para paisajes mixtos en México).
+   - Actualiza la capacidad de carga ecológica regional (k_capacidad) a 75,000 kg.
+   - Ajusta el umbral crítico de Allee (r_allee) a 1,500 kg debido a la alta resiliencia estacional de las poblaciones mexicanas pero con vulnerabilidad en fragmentos áridos/tropicales.
+   - Longevidad típica de colonia: Configura la tasa de mortalidad natural de colonias para reflejar una longevidad media esperada de 15 años (Mintzer, 2018).
+
+2. DINÁMICA CLIMÁTICA Y DE LLUVIAS (Base: Gómez-Díaz et al., 2023; Katz, 2005):
+   - Modifica el disparador del tiempo de shock y de reproducción (tiempo_shock / inicio de pulsos de alados) para que ocurra estacionalmente al inicio de la temporada de lluvias (meses de mayo a julio).
+   - Incorpora un multiplicador de sensibilidad climática regional que recoja la proyección de contracción de idoneidad climática (reducción de hasta 60% hacia final de siglo bajo escenarios de alta emisión, afectando la tasa de regeneración (tasa_r) en periodos de sequía severa).
+
+3. PROCESAMIENTO FÚNGICO Y TASA DE EXTRACCIÓN (Base: Vigueras et al., 2017; Infante-Rodríguez et al., 2020):
+   - Ajusta los parámetros de cultivo del hongo simbionte (Leucoagaricus gongylophorus) para reflejar que una subcolonia estándar procesa ~2 g de biomasa vegetal por día por cada 500 obreras, optimizando la tasa de conversión en los flujos de cosecha.
+   - Calibra el factor de selectividad y rechazo de plantas (ej. rechazo de Coffea arabica y Citrus reticulata vs. preferencia por vegetación nativa y arbustiva), vinculando la fracción destructiva (frac_destructiva_max) con prácticas agrícolas de roza, tumba y quema.
+
+4. VALORIZACIÓN SOCIOECONÓMICA Y MERCADO DE CHICATANAS (Base: Mirón-Mérida et al., 2026; Andrade Velasquez et al., 2026):
+   - Actualiza el precio base de equilibrio (p_base) y el ingreso de referencia (pi_ref) reflejando el valor comercial de la chicatana en mercados locales y restaurantes de alta cocina en regiones como Veracruz, Oaxaca y Puebla.
+   - Añade una variable de control o ponderación de inocuidad alimentaria y trazabilidad ambiental, considerando los reportes de trazas de plaguicidas y metales pesados (como plomo) en zonas periurbanas, lo cual afecta la prima del sello biocultural y la penalidad al producto clandestino.
+
+Por favor:
+- Ejecuta &apos;Check Units&apos; asegurando 0 advertencias con denominador de tiempo &apos;Year&apos;.
+- Corre y guarda comparativamente los escenarios: 
+  * Run 4 (Base BAU - Sin políticas de manejo mexicano)
+  * Run 5 (Solo Co-Manejo Comunitario / Prácticas agroecológicas de la Mixteca)
+  * Run 6 (Solo Santuarios y Refugios de Vuelo)
+  * Run 7 (Paquete Ostrom Completo adaptado a Atta mexicana).
+- Reporta los valores finales en t = 30 para Biomasa (R), Esfuerzo (E), Cooperadores (C), Precio (P) y Cosecha (H).' is_thinking="false"/>
+			<message type="agent_text" content="&lt;p&gt;Voy a revisar la estructura actual del modelo antes de modificar nada.&lt;/p&gt;
+" is_thinking="false" agent_name="Merlin"/>
+			<message type="agent_text" content="&lt;p&gt;Estoy leyendo los resultados de la corrida BAU; extraigo los valores clave.&lt;/p&gt;
+" is_thinking="false" agent_name="Merlin"/>
+			<message type="agent_text" content="&lt;p&gt;BAU colapsa (R≈2,5 kg en t=30). Antes de reportarlo verifico si el colapso viene de la estructura biofísica o de mis añadidos estacionales y climáticos, apagándolos temporalmente.&lt;/p&gt;
+" is_thinking="false" agent_name="Merlin"/>
+			<message type="agent_text" content="&lt;p&gt;Corriendo el escenario 7 (paquete Ostrom completo).&lt;/p&gt;
+" is_thinking="false" agent_name="Merlin"/>
+			<message type="agent_text" content="&lt;p&gt;Rehice el modelo para &lt;em&gt;Atta mexicana&lt;/em&gt; y corrí los cuatro escenarios, pero no pude ejecutar &amp;quot;Check Units&amp;quot;, así que no puedo confirmar las 0 advertencias de unidades. Mis herramientas no muestran el campo &lt;code&gt;unitWarnings&lt;/code&gt;, y el resultado de &lt;code&gt;get_current_model&lt;/code&gt; solo devuelve la ruta del archivo. Corregí las unidades que estaban mal con el denominador &lt;code&gt;Year&lt;/code&gt;: &lt;code&gt;COP/kg/Years&lt;/code&gt; pasó a &lt;code&gt;MXN/(kg*Year)&lt;/code&gt; y &lt;code&gt;Harvesters/Years&lt;/code&gt; a &lt;code&gt;Harvesters/Year&lt;/code&gt;. Ejecuta &amp;quot;Check Units&amp;quot; en tu cliente y revisa el resultado.&lt;/p&gt;
+&lt;h2&gt;Resultados en t = 30&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Escenario (run en el cliente)&lt;/th&gt;
+&lt;th&gt;R (kg)&lt;/th&gt;
+&lt;th&gt;E (recolectores)&lt;/th&gt;
+&lt;th&gt;C&lt;/th&gt;
+&lt;th&gt;P (MXN/kg)&lt;/th&gt;
+&lt;th&gt;H (kg/año)&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;Run 4: BAU (Run 108)&lt;/td&gt;
+&lt;td&gt;2,5&lt;/td&gt;
+&lt;td&gt;0,0&lt;/td&gt;
+&lt;td&gt;0,76&lt;/td&gt;
+&lt;td&gt;28.427&lt;/td&gt;
+&lt;td&gt;0,0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Run 5: solo Co-Manejo (Run 109)&lt;/td&gt;
+&lt;td&gt;3,0&lt;/td&gt;
+&lt;td&gt;0,0&lt;/td&gt;
+&lt;td&gt;0,92&lt;/td&gt;
+&lt;td&gt;28.427&lt;/td&gt;
+&lt;td&gt;0,0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Run 6: solo Santuarios (Run 110)&lt;/td&gt;
+&lt;td&gt;3,8&lt;/td&gt;
+&lt;td&gt;0,0&lt;/td&gt;
+&lt;td&gt;0,07&lt;/td&gt;
+&lt;td&gt;28.427&lt;/td&gt;
+&lt;td&gt;0,0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Run 7: Ostrom completo (Run 111)&lt;/td&gt;
+&lt;td&gt;49.943&lt;/td&gt;
+&lt;td&gt;356&lt;/td&gt;
+&lt;td&gt;1,00&lt;/td&gt;
+&lt;td&gt;2.336&lt;/td&gt;
+&lt;td&gt;2.009&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Runs 4, 5 y 6 colapsan.&lt;/strong&gt; La población cae a unos pocos kg y la cosecha llega a 0.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;El colapso viene del shock de demanda.&lt;/strong&gt; Con la estacionalidad y el clima apagados en una corrida de prueba, el equilibrio se sostuvo exacto entre t=0 y t=4. Después, el shock de +70% sube la cosecha a unos 18.000 kg/año, por encima de lo que la población puede reponer. El umbral de Allee remata el colapso.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;P = 28.427 es un artefacto, no un precio real.&lt;/strong&gt; Es el tope que impone &lt;code&gt;oferta_minima&lt;/code&gt; (500 kg/año) cuando la oferta desaparece. No lo interpretes como valor de mercado.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;C no mide cooperación efectiva.&lt;/strong&gt; En los runs colapsados queda sin presión de selección porque ya no hay recolectores. En el Run 6, C cae a 0,07 sin co-manejo ni sello.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Solo el paquete completo es viable.&lt;/strong&gt; El Run 7 recupera R a ~49.900 kg, que es un 43% más que los 35.000 kg iniciales y sigue por debajo de k = 75.000. C llega a 1,0 y E se mantiene en ~356.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Cambios al modelo&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Biofísica:&lt;/strong&gt;&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;r_ref&lt;/code&gt; = 35.000 kg, &lt;code&gt;k_capacidad&lt;/code&gt; = 75.000 kg y &lt;code&gt;r_allee&lt;/code&gt; = 1.500 kg.&lt;/li&gt;
+&lt;li&gt;Mortalidad natural = 1/15 por año, incluida en la calibración de &lt;code&gt;tasa_r&lt;/code&gt; y en el flujo de mortalidad. &lt;code&gt;tasa_r&lt;/code&gt; queda en 0,951 por año.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Estacionalidad:&lt;/strong&gt; el shock ocurre en t = 4,33 años, que corresponde a inicios de mayo. La cosecha tiene un pico estacional mayo–julio, con media anual 1.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Clima:&lt;/strong&gt; un multiplicador sobre &lt;code&gt;tasa_r&lt;/code&gt; combina una contracción lineal hasta 60% en 75 años con pulsos cíclicos de sequía cada 5 años. Vale 1 en t=0.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hongo:&lt;/strong&gt; subcolonia de 2 g/día por 500 obreras, equivalente a 0,00146 kg/obrera·año. El factor resultante vale 1 en la calibración, así que solo sirve como palanca de sensibilidad. Hoy no cambia ningún resultado.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Selectividad y quema:&lt;/strong&gt; &lt;code&gt;frac_destructiva_max&lt;/code&gt; ahora es 0,25 de excavación más 0,3 × 0,4 de roza-tumba-quema, lo que da 0,37. El plaguicida depende de la fracción de cultivos rechazados (café y cítricos).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mercado:&lt;/strong&gt; &lt;code&gt;p_base&lt;/code&gt; = 1.200 MXN/kg, &lt;code&gt;pi_ref&lt;/code&gt; = 40.000 y &lt;code&gt;multa_formal&lt;/code&gt; = 25.000, todos en MXN.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Inocuidad:&lt;/strong&gt; &lt;code&gt;riesgo_inocuidad&lt;/code&gt; (0,10) reduce la prima del sello y amplifica la penalidad al producto clandestino. La trazabilidad atenúa ese efecto.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Limitaciones&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Fuentes sin verificar.&lt;/strong&gt; No consulté Mirón-Mérida 2026, Andrade Velasquez 2026 ni los otros papers. Precios, ingreso, multa, fracciones de cultivo y quema, riesgo de inocuidad, periodo de sequía y amplitud estacional son supuestos míos. Valídalos antes de entregarlos al cliente.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Estacionalidad sin ajustar el arranque.&lt;/strong&gt; La cosecha en t=0 está en un valle estacional, así que R baja unos puntos antes del shock. Se puede corregir ajustando la fase.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Runs conservados en el cliente.&lt;/strong&gt; Se conservan Run 106 (primera corrida de BAU) y Run 107 (diagnóstico sin estacionalidad ni clima), además de los cuatro escenarios.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Siguiente paso&lt;/h2&gt;
+&lt;p&gt;Corre un análisis de sensibilidad sobre &lt;code&gt;intensidad_shock&lt;/code&gt;, &lt;code&gt;tasa_forrajeo_referencia&lt;/code&gt; y &lt;code&gt;multiplicador_climatico&lt;/code&gt;, para ver qué tan frágil es el Run 7 y desde qué intensidad de shock colapsa. También puedo ejecutar el análisis de lazos de retroalimentación (loop dominance) para explicar por qué solo el Run 7 se sostiene, si lo quieres.&lt;/p&gt;
+" is_thinking="false" agent_name="Merlin"/>
+			<message type="agent_complete" content="Task completed successfully" is_thinking="false" agent_name="Merlin"/>
+			<message type="user_text" content="dame LTM y análisis de sensibilidad, cierra con evaluación de escenarios y políticas" is_thinking="false"/>
+			<message type="agent_text" content="&lt;p&gt;Corrió el análisis (200 simulaciones). Ahora extraigo los resultados para cuantificar la robustez y qué parámetros la determinan.&lt;/p&gt;
+" is_thinking="false" agent_name="Merlin"/>
+			<message type="agent_text" content="&lt;p&gt;Última prueba de un parámetro: fracción de santuario baja (0,1).&lt;/p&gt;
+" is_thinking="false" agent_name="Merlin"/>
+			<message type="agent_text" content="&lt;p&gt;Restauro el valor base de santuarios y leo los cuatro resultados.&lt;/p&gt;
+" is_thinking="false" agent_name="Merlin"/>
+			<message type="agent_text" content="&lt;h2&gt;LTM, sensibilidad y evaluación de políticas&lt;/h2&gt;
+&lt;p&gt;El paquete Ostrom completo es la única política que sostiene la biomasa, pero solo funciona si entra a tiempo y con un shock de demanda moderado. Dejé los parámetros base restaurados (shock 0,7, inicio de políticas en t=8, contracción climática 0,6, santuarios 0,3). Las condiciones de los runs 4–7 no cambiaron.&lt;/p&gt;
+&lt;h3&gt;1. Loops That Matter (Runs 4–7)&lt;/h3&gt;
+&lt;p&gt;El análisis de lazos lo hizo Seldon con los datos de las cuatro corridas. No verifiqué por mi cuenta sus cifras puntuales (por ejemplo, &amp;quot;R≈726 kg en t=11&amp;quot; o &amp;quot;dominancia &amp;gt;75% entre t=10 y t=12&amp;quot;). Tampoco verifiqué cómo se numeran los lazos en el cliente.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;BAU (Run 4):&lt;/strong&gt; el shock sube el precio percibido y el margen, y entra esfuerzo extractivo. Domina el lazo reforzador de deserción (R2), que erosiona la cooperación y el acervo biocultural (B3). Con destrucción de nidos, la biomasa cae bajo el umbral de Allee de 1.500 kg.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Solo Co-Manejo (Run 5):&lt;/strong&gt; C se recupera hasta 0,92, pero las políticas entran en t=8 con el stock ya deprimido. Sin reservas físicas, la extracción residual y la mortalidad basal bastan para cruzar el umbral.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Solo Santuarios (Run 6):&lt;/strong&gt; el santuario excluye el 30% del área, pero sin control de acceso ni incentivos la deserción domina. C queda en 0,07 (dato verificado), y los lazos de destrucción de nidos (B7, B11) eliminan las colonias fuera del santuario.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ostrom completo (Run 7):&lt;/strong&gt; el santuario protege un núcleo de biomasa (el mínimo es 9.409 kg, muy por encima de Allee), y el sello más el co-manejo invierten el juego evolutivo. Luego domina el lazo de regeneración (U1), que lleva la biomasa a ~50.000 kg.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Palancas de política, según Seldon:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Reducir el retraso del censo de 3,5 a 0,5 años con monitoreo participativo.&lt;/li&gt;
+&lt;li&gt;Usar el sello para desacoplar renta y destrucción.&lt;/li&gt;
+&lt;li&gt;Mantener un refugio físico como amortiguador frente a Allee.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3&gt;2. Sensibilidad del paquete Ostrom&lt;/h3&gt;
+&lt;p&gt;Corrí 200 simulaciones Sobol con 6 parámetros (nombre &lt;code&gt;Sens_Chicatana_Ostrom&lt;/code&gt;):&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;intensidad del shock: 0,3–1,2;&lt;/li&gt;
+&lt;li&gt;inicio de políticas: t=4–12;&lt;/li&gt;
+&lt;li&gt;contracción climática: 0–0,6;&lt;/li&gt;
+&lt;li&gt;fracción de santuario: 0,1–0,5;&lt;/li&gt;
+&lt;li&gt;probabilidad de contaminación: 0,1–0,7;&lt;/li&gt;
+&lt;li&gt;tasa de forrajeo de referencia: 0,001–0,002.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Resultados de las 200 corridas:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Colapso:&lt;/strong&gt; 77 de 200 (38,5%) terminan con R &amp;lt; 1.500 kg. Los otros 123 terminan con R ≥ 10.000 kg.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mediana:&lt;/strong&gt; R en t=30 es 43.888 kg.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mínimo transitorio:&lt;/strong&gt; la mediana de la biomasa mínima es 10.658 kg.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cooperación:&lt;/strong&gt; C en t=30 es ≈1,0 en casi todas las corridas; solo 7 quedan bajo 0,5.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Forma de la distribución:&lt;/strong&gt; el sistema es biestable. Cada corrida termina colapsada o sana, casi sin casos intermedios.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;La herramienta no devuelve los valores muestreados por corrida, así que no pude calcular correlaciones ni índices de Sobol. Para atribuir causas hice pruebas de un parámetro a la vez, tomando como base el Run 7 (R en t=30 de 49.943 kg):&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Cambio&lt;/th&gt;
+&lt;th&gt;R en t=30&lt;/th&gt;
+&lt;th&gt;R mínimo&lt;/th&gt;
+&lt;th&gt;Resultado&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;Shock 1,2 (en vez de 0,7)&lt;/td&gt;
+&lt;td&gt;26&lt;/td&gt;
+&lt;td&gt;26&lt;/td&gt;
+&lt;td&gt;colapso&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Inicio de políticas en t=12 (en vez de 8)&lt;/td&gt;
+&lt;td&gt;7&lt;/td&gt;
+&lt;td&gt;7&lt;/td&gt;
+&lt;td&gt;colapso&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Contracción climática 0 (en vez de 0,6)&lt;/td&gt;
+&lt;td&gt;52.389&lt;/td&gt;
+&lt;td&gt;9.942&lt;/td&gt;
+&lt;td&gt;+5%, sin efecto cualitativo&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Santuario 0,1 (en vez de 0,3)&lt;/td&gt;
+&lt;td&gt;41.113&lt;/td&gt;
+&lt;td&gt;6.862&lt;/td&gt;
+&lt;td&gt;persiste, con menos margen&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Palancas críticas:&lt;/strong&gt; la intensidad del shock y la oportunidad de las políticas.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Palancas menores:&lt;/strong&gt; el clima, a 30 años, y el tamaño del santuario, mientras se mantenga un núcleo protegido.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Inocuidad y hongo:&lt;/strong&gt; no los probé de forma aislada.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;3. Evaluación de escenarios y políticas&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Escenario&lt;/th&gt;
+&lt;th&gt;R en t=30&lt;/th&gt;
+&lt;th&gt;Veredicto&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;BAU&lt;/td&gt;
+&lt;td&gt;2,5 kg&lt;/td&gt;
+&lt;td&gt;Colapso&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Solo Co-Manejo&lt;/td&gt;
+&lt;td&gt;3,0 kg&lt;/td&gt;
+&lt;td&gt;Colapso, aunque con C alto (0,92)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Solo Santuarios&lt;/td&gt;
+&lt;td&gt;3,8 kg&lt;/td&gt;
+&lt;td&gt;Colapso, con C = 0,07&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Ostrom completo&lt;/td&gt;
+&lt;td&gt;49.943 kg&lt;/td&gt;
+&lt;td&gt;Persiste y supera la biomasa inicial&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Ninguna política parcial basta.&lt;/strong&gt; Los refugios no frenan la deserción y el co-manejo no frena la extracción por sí solo. El sello cambia incentivos, pero no hay corrida con sello solo, así que no puedo aislar su efecto marginal.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;El tiempo manda.&lt;/strong&gt; Entrar en t=12 colapsa el sistema aunque el paquete sea completo. Con el shock en t=4,33, la ventana de acción es de unos 4 años.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;La robustez es limitada.&lt;/strong&gt; En el rango muestreado fracasa el 38,5% de las corridas. Un boom gastronómico más intenso que ~+70% a +120% sobrepasa incluso el paquete completo.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Recomendaciones:&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Activar el paquete completo en forma anticipada, idealmente al mismo tiempo que el shock.&lt;/li&gt;
+&lt;li&gt;Poner cuotas o topes de cosecha que reaccionen al shock de demanda, porque el paquete actual no los tiene.&lt;/li&gt;
+&lt;li&gt;Reducir el retraso del censo con monitoreo participativo.&lt;/li&gt;
+&lt;li&gt;Validar con datos de campo el supuesto del 30% de santuario y los parámetros de mercado que son supuestos míos.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3&gt;Limitaciones&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Resultado mecánico.&lt;/strong&gt; Los 200 runs de la sensibilidad (112–311) y mis pruebas (312–315) están guardados en el cliente. Puede ser útil borrarlos.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Unidades.&lt;/strong&gt; Sigo sin poder confirmar las 0 advertencias de unidades. Ejecuta &amp;quot;Check Units&amp;quot; en el cliente.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Puedo agregar una corrida de &amp;quot;solo sello biocultural&amp;quot; para aislar su efecto, o un tope de cosecha dinámico para probar si baja la fragilidad ante shocks altos. ¿Cuál prefieres?&lt;/p&gt;
+" is_thinking="false" agent_name="Merlin"/>
+			<message type="agent_complete" content="Task completed successfully" is_thinking="false" agent_name="Merlin"/>
+			<message type="user_text" content="realiza ambos y cierra con las conclusiones del análisis" is_thinking="false"/>
+			<message type="agent_text" content="&lt;p&gt;Empiezo con la estructura del tope de cosecha dinámico: indexado a la biomasa percibida por la autoridad, que ya existe en el modelo, y activado con el mismo &lt;code&gt;tiempo_inicio_politicas&lt;/code&gt;.&lt;/p&gt;
+" is_thinking="false" agent_name="Merlin"/>
+			<message type="agent_text" content="&lt;p&gt;Run A: solo sello biocultural.&lt;/p&gt;
+" is_thinking="false" agent_name="Merlin"/>
+			<message type="agent_text" content="&lt;p&gt;Run B: solo tope de cosecha.&lt;/p&gt;
+" is_thinking="false" agent_name="Merlin"/>
+			<message type="agent_text" content="&lt;p&gt;Run C: Ostrom completo más tope, con el shock base 0,7.&lt;/p&gt;
+" is_thinking="false" agent_name="Merlin"/>
+			<message type="agent_text" content="&lt;p&gt;Pruebas de estrés con tope: shock 1,2 e inicio tardío (t=12).&lt;/p&gt;
+" is_thinking="false" agent_name="Merlin"/>
+			<message type="agent_text" content="&lt;p&gt;Restauro t=8 y repito la sensibilidad de 200 corridas con el tope activo, para comparar con el 38,5% de colapsos anterior.&lt;/p&gt;
+" is_thinking="false" agent_name="Merlin"/>
+			<message type="agent_text" content="&lt;h2&gt;Resultados: solo sello y tope de cosecha adaptativo&lt;/h2&gt;
+&lt;p&gt;Corrí los dos análisis. El sello solo no salva el recurso. El tope de cosecha baja los colapsos del paquete Ostrom de 38,5% a 25,5% de las corridas, pero no resuelve los shocks fuertes ni la entrada tardía de políticas. Eso lo explican los runs de abajo y los números de la sensibilidad.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Tope adaptativo.&lt;/strong&gt; Añadí un tope de cosecha adaptativo (&lt;code&gt;pol_tope_cosecha&lt;/code&gt;). La cuota anual es &lt;code&gt;tasa_extraccion_max&lt;/code&gt; (0,25 por año, un supuesto mío) por la biomasa percibida por la autoridad, que llega con retraso. Se activa en &lt;code&gt;tiempo_inicio_politicas&lt;/code&gt;, y &lt;code&gt;factor_tope&lt;/code&gt; recorta la cosecha cuando la deseada supera la cuota. Las variables nuevas tienen unidades, pero no pude revisar las advertencias de unidades del motor, así que ejecuta &amp;quot;Check Units&amp;quot; en tu cliente.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Estado del modelo.&lt;/strong&gt; Quedó en configuración Ostrom con tope: los cuatro switches en 1 (&lt;code&gt;pol_comanejo&lt;/code&gt;, &lt;code&gt;pol_santuarios_reserva&lt;/code&gt;, &lt;code&gt;pol_sello_biocultural&lt;/code&gt; y &lt;code&gt;pol_tope_cosecha&lt;/code&gt;). Los demás parámetros están en sus valores base: shock 0,7, inicio de políticas en t=8, contracción climática 0,6 y santuarios 0,3.&lt;/p&gt;
+&lt;h3&gt;Resultados en t = 30&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Escenario&lt;/th&gt;
+&lt;th&gt;R (kg)&lt;/th&gt;
+&lt;th&gt;R mínimo (kg)&lt;/th&gt;
+&lt;th&gt;C&lt;/th&gt;
+&lt;th&gt;E&lt;/th&gt;
+&lt;th&gt;Veredicto&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;Solo sello (Run 316)&lt;/td&gt;
+&lt;td&gt;15&lt;/td&gt;
+&lt;td&gt;15&lt;/td&gt;
+&lt;td&gt;1,0&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;colapso&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Solo tope (Run 317)&lt;/td&gt;
+&lt;td&gt;22.140&lt;/td&gt;
+&lt;td&gt;9.479&lt;/td&gt;
+&lt;td&gt;0,0&lt;/td&gt;
+&lt;td&gt;476&lt;/td&gt;
+&lt;td&gt;persiste sin cooperación&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Ostrom + tope, shock 0,7 (Run 318)&lt;/td&gt;
+&lt;td&gt;52.452&lt;/td&gt;
+&lt;td&gt;9.532&lt;/td&gt;
+&lt;td&gt;1,0&lt;/td&gt;
+&lt;td&gt;356&lt;/td&gt;
+&lt;td&gt;persiste&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Ostrom + tope, shock 1,2 (Run 319)&lt;/td&gt;
+&lt;td&gt;152&lt;/td&gt;
+&lt;td&gt;152&lt;/td&gt;
+&lt;td&gt;0,6&lt;/td&gt;
+&lt;td&gt;5,6&lt;/td&gt;
+&lt;td&gt;colapso&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Ostrom + tope, inicio en t=12 (Run 320)&lt;/td&gt;
+&lt;td&gt;7&lt;/td&gt;
+&lt;td&gt;7&lt;/td&gt;
+&lt;td&gt;1,0&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;colapso&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Solo sello:&lt;/strong&gt; C llega a 1,0, pero la biomasa colapsa igual. El sello cambia incentivos, pero no frena la extracción total. Esa lectura es mía; no corrí LTM sobre este run.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Solo tope:&lt;/strong&gt; es la única política individual que evita el colapso. Aun así, C cae a 0,0 y E sube a 476. Se conserva el stock a costa de que desaparezca la cooperación social. No diagnostiqué la causa, y el tope sigue frágil como política única.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ostrom + tope:&lt;/strong&gt; R sube a 52.452 kg, frente a 49.943 kg sin tope. El mínimo transitorio se mantiene en ~9.500 kg.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Shock 1,2 y entrada tardía:&lt;/strong&gt; el tope no rescata ninguno de los dos. En ambos casos el tope también arranca tarde o con retraso de información.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Sensibilidad con tope (200 corridas Sobol, mismos 6 parámetros)&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Métrica&lt;/th&gt;
+&lt;th&gt;Ostrom sin tope&lt;/th&gt;
+&lt;th&gt;Ostrom con tope&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;Colapsos (R &amp;lt; 1.500 kg en t=30)&lt;/td&gt;
+&lt;td&gt;77 de 200 (38,5%)&lt;/td&gt;
+&lt;td&gt;51 de 200 (25,5%)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Mediana de R en t=30&lt;/td&gt;
+&lt;td&gt;43.888 kg&lt;/td&gt;
+&lt;td&gt;50.106 kg&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Percentil 25 de R&lt;/td&gt;
+&lt;td&gt;29 kg&lt;/td&gt;
+&lt;td&gt;1.333 kg&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Mediana del mínimo transitorio&lt;/td&gt;
+&lt;td&gt;10.658 kg&lt;/td&gt;
+&lt;td&gt;11.257 kg&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Corridas con R ≥ 35.000 kg&lt;/td&gt;
+&lt;td&gt;111&lt;/td&gt;
+&lt;td&gt;144&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;El percentil 25 muestra que el tope convierte colapsos totales en casos limítrofes, y solo una parte pasa a recuperarse. El sistema sigue siendo biestable, con 2 de 200 corridas en la zona intermedia.&lt;/p&gt;
+&lt;h2&gt;Conclusiones del análisis&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;El paquete Ostrom completo es la única opción robusta al shock base.&lt;/strong&gt; Con shock 0,7 y políticas en t=8, la biomasa termina entre ~50.000 y 52.000 kg, un 43% a 50% sobre los 35.000 kg iniciales.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ninguna política individual basta, salvo el tope con coste social.&lt;/strong&gt; BAU, co-manejo, santuarios y sello colapsan solos. El tope solo sobrevive, pero con cooperación en 0 y presión de esfuerzo de 476 recolectores.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;El tiempo de reacción manda.&lt;/strong&gt; Entrar en t=12 colapsa el sistema con o sin tope. La ventana de acción es de unos 4 años desde el boom en t=4,33.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;El shock de demanda es la amenaza principal.&lt;/strong&gt; A 1,2 el paquete completo colapsa en nuestras pruebas. En el rango muestreado fracasa el 25,5% de los casos con tope, contra 38,5% sin él.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Clima y tamaño del santuario pesan menos.&lt;/strong&gt; En 30 años, quitar la contracción climática solo sube R un 5%, y un santuario de 0,1 todavía permite persistir (41.113 kg). No probé inocuidad ni hongo de forma aislada.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;El tope amortigua, pero no sustituye.&lt;/strong&gt; Reduce la fragilidad en 13 puntos porcentuales de colapso, y eso depende de que la percepción de la autoridad se actualice rápido (co-manejo y censo participativo).&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3&gt;Recomendaciones de política&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Activar el paquete completo en cuanto aparezca el boom, no al año 8.&lt;/li&gt;
+&lt;li&gt;Añadir el tope adaptativo al paquete, con monitoreo participativo para reducir el retraso del censo.&lt;/li&gt;
+&lt;li&gt;Preparar un plan separado para shocks de demanda por encima de +70%, por ejemplo cupos más estrictos o control de demanda.&lt;/li&gt;
+&lt;li&gt;Validar con datos de campo la cuota de 0,25, el 30% de santuario y los parámetros de mercado e inocuidad, que son supuestos míos.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Limitaciones&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Sin atribución por parámetro.&lt;/strong&gt; La herramienta de sensibilidad no devuelve los valores muestreados por corrida, así que no calculé índices de Sobol. Las causas salen de pruebas de un parámetro a la vez.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Runs acumulados.&lt;/strong&gt; Se guardaron los 200 runs de cada sensibilidad (112–311 y 321–520) y mis pruebas (312–320). Conviene borrarlos del cliente.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Variables faltantes en el export.&lt;/strong&gt; Al exportar los runs 316–320 no pude leer precio ni cosecha en t=30, así que no reporto P ni H para estos escenarios.&lt;/li&gt;
+&lt;/ul&gt;
+" is_thinking="false" agent_name="Merlin"/>
+			<message type="agent_complete" content="Task completed successfully" is_thinking="false" agent_name="Merlin"/>
+			<message type="agent_text" content="Merlin (Claude) — What can I do for you today?" is_thinking="false" agent_name="Merlin"/>
+			<message type="agent_text" content="Merlin (Claude) — What can I do for you today?" is_thinking="false" agent_name="Merlin"/>
+		</agentic_log>
+		<log>{This model was created or analyzed by a newer version of the software using an interactive agent:BtE0Vwn3SqqEocozPDNyDamyWfDzR36f2oRc6gMFMMLYBaJVcZTZZ2DBoFHUUlBftiwswDJva/Rlvk9QZandBA==}
+</log>
+	</ai_information>
+	<sim_specs isee:sim_duration="1.5" isee:run_prefix="Run" isee:simulation_delay="0.05" isee:restore_on_start="false" method="RK4" time_units="Year" isee:instantaneous_flows="false" isee:ignore_module_errors="false" isee:strict_units="true" isee:loop_scores="true" isee:loop_exhaustive_allowed="1000">
+		<start>0</start>
+		<stop>30</stop>
+		<dt>0.03125</dt>
+	</sim_specs>
+	<isee:prefs saved_runs="10" keep="true" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+		<isee:tag_styles>
+			<isee:tag_style tag="Interface"/>
+			<isee:tag_style tag="Output"/>
+			<isee:tag_style tag="Parameter"/>
+			<isee:tag_style tag="Policy"/>
+		</isee:tag_styles>
+	</isee:prefs>
+	<isee:multiplayer_settings include_chat="true" allow_observers="false" advance_time_increment="1" max_advance_time_in_ms="0" model_stops_when_players_drop="false" observer_start_page="home_page" enabled="false"/>
+	<isee:time_formats default_format="Builtin">
+		<isee:time_format name="Builtin" type="adaptive"/>
+	</isee:time_formats>
+	<isee:number_format_extenders/>
+	<default_format/>
+	<isee:sensi_specs_list active_index="1">
+		<isee:sensi_specs name="Sens_Paquete_Ostrom" method="sobol_sequence" runs="100">
+			<isee:variable type="uniform" min="4" max="12" name="tiempo_inicio_politicas" num_samples="5"/>
+			<isee:variable type="uniform" min="0.3" max="1.2" name="intensidad_shock" num_samples="5"/>
+			<isee:variable type="uniform" min="2" max="5" name="tau_censo_base" num_samples="5"/>
+			<isee:variable type="uniform" min="0.6" max="2" name="omega_replicador" num_samples="5"/>
+			<isee:variable type="uniform" min="0.1" max="0.5" name="fraccion_santuario_max" num_samples="5"/>
+		</isee:sensi_specs>
+		<isee:sensi_specs name="Sens_Chicatana_Ostrom" method="sobol_sequence" runs="200">
+			<isee:variable type="uniform" min="0.3" max="1.2" name="intensidad_shock" num_samples="5"/>
+			<isee:variable type="uniform" min="4" max="12" name="tiempo_inicio_politicas" num_samples="5"/>
+			<isee:variable type="uniform" min="0" max="0.6" name="contraccion_idoneidad_max" num_samples="5"/>
+			<isee:variable type="uniform" min="0.1" max="0.5" name="fraccion_santuario_max" num_samples="5"/>
+			<isee:variable type="uniform" min="0.1" max="0.7" name="prob_contaminacion" num_samples="5"/>
+			<isee:variable type="uniform" min="0.001" max="0.002" name="tasa_forrajeo_referencia" num_samples="5"/>
+		</isee:sensi_specs>
+	</isee:sensi_specs_list>
+	<model_units>
+		<unit name="Dimensionless">
+			<eqn>1</eqn>
+			<alias>dmnl</alias>
+			<alias>unitless</alias>
+			<alias>fraction</alias>
+		</unit>
+		<unit name="Workers">
+			<eqn/>
+			<alias>worker</alias>
+		</unit>
+		<unit name="Grams">
+			<eqn/>
+			<alias>g</alias>
+			<alias>gram</alias>
+		</unit>
+		<unit name="Kilograms">
+			<eqn/>
+			<alias>kg</alias>
+			<alias>kilogram</alias>
+		</unit>
+		<unit name="Days">
+			<eqn/>
+			<alias>day</alias>
+		</unit>
+		<unit name="Years">
+			<eqn/>
+			<alias>yr</alias>
+			<alias>year</alias>
+		</unit>
+	</model_units>
+	<model>
+		<variables>
+			<aux name="r ref" ai_state="C">
+				<doc>Biomasa de referencia en equilibrio historico (escala regional Mexico; Mintzer, 2018; Vigueras et al., 2017).</doc>
+				<eqn>35000</eqn>
+				<units>kg</units>
+			</aux>
+			<aux name="e inicial" ai_state="C">
+				<doc>Esfuerzo inicial de recoleccion en equilibrio.</doc>
+				<eqn>350</eqn>
+				<units>Harvesters</units>
+			</aux>
+			<aux name="c inicial" ai_state="C">
+				<doc>Fraccion inicial de recolectores cooperadores.</doc>
+				<eqn>0.8</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="kbio inicial" ai_state="C">
+				<doc>Acervo biocultural inicial.</doc>
+				<eqn>0.85</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="p base" ai_state="C">
+				<doc>Precio base de equilibrio de chicatana en mercados locales de Veracruz, Oaxaca y Puebla (supuesto informado, rango local ~600-1500 MXN/kg; alta cocina mayor).</doc>
+				<eqn>1200</eqn>
+				<units>MXN/kg</units>
+			</aux>
+			<aux name="r allee" ai_state="C">
+				<doc>Umbral critico de Allee por debajo del cual colapsa la fecundidad; vulnerabilidad en fragmentos aridos/tropicales.</doc>
+				<eqn>1500</eqn>
+				<units>kg</units>
+			</aux>
+			<aux name="k capacidad" ai_state="C">
+				<doc>Capacidad de carga ecologica regional (paisajes mixtos de Mexico).</doc>
+				<eqn>75000</eqn>
+				<units>kg</units>
+			</aux>
+			<aux name="beta hiperestabilidad" ai_state="C">
+				<doc>Exponente de hiperestabilidad en la captura por unidad de esfuerzo.</doc>
+				<eqn>0.6</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="q base" ai_state="C">
+				<doc>Coeficiente base de capturabilidad por recolector.</doc>
+				<eqn>40</eqn>
+				<units>kg/(Harvesters*Year)</units>
+			</aux>
+			<aux name="theta c" ai_state="C">
+				<doc>Factor de selectividad conservacionista del recolector cooperador.</doc>
+				<eqn>0.75</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="theta d" ai_state="C">
+				<doc>Factor de extraccion intensiva del recolector desertor.</doc>
+				<eqn>1.35</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="frac destructiva max" ai_state="C">
+				<doc>Fraccion destructiva maxima: excavacion basal mas aporte de roza, tumba y quema.</doc>
+				<eqn>frac_destructiva_excavacion + frac_paisaje_rtq * incremento_destructivo_rtq</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="factor dano nido" ai_state="C">
+				<doc>Multiplicador de dano colateral sobre nidos por excavacion y quemas.</doc>
+				<eqn>3</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="tasa plaguicidas agricolas" ai_state="C">
+				<doc>Mortalidad de nidos por agroquimicos, proporcional a la superficie de cultivos rechazados (cafe, citricos).</doc>
+				<eqn>intensidad_plaguicida_cultivo * frac_cultivos_rechazados</eqn>
+				<units>1/Year</units>
+			</aux>
+			<aux name="pol comanejo" ai_state="C">
+				<doc>Switch para activar politica de gobernanza comunitaria y comanejo.</doc>
+				<eqn>1</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="pol santuarios reserva" ai_state="C">
+				<doc>Switch para activar reservas y santuarios de reproduccion.</doc>
+				<eqn>1</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="pol sello biocultural" ai_state="C">
+				<doc>Switch para activar certificacion de origen y sello biocultural.</doc>
+				<eqn>1</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="tiempo inicio politicas" ai_state="C">
+				<doc>Momento temporal en que se implementan los paquetes de politicas.</doc>
+				<eqn>8</eqn>
+				<units>Year</units>
+			</aux>
+			<aux name="fraccion santuario max" ai_state="C">
+				<doc>Porcentaje maximo de nidos protegidos bajo santuarios.</doc>
+				<eqn>0.3</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="reduccion sello max" ai_state="C">
+				<doc>Eficacia del sello biocultural en la desincentivacion de practicas destructivas.</doc>
+				<eqn>0.6</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="tiempo shock" ai_state="C">
+				<doc>Momento del boom gastronomico, alineado con el inicio de la temporada de lluvias (mayo).</doc>
+				<eqn>anio_boom_gastronomico + inicio_pulso_alados</eqn>
+				<units>Year</units>
+			</aux>
+			<aux name="intensidad shock" ai_state="C">
+				<doc>Magnitud porcentual del incremento abrupto de demanda gourmet.</doc>
+				<eqn>0.7</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="tau oferta" ai_state="C">
+				<doc>Constante de tiempo de suavizamiento del suministro cosechado.</doc>
+				<eqn>0.25</eqn>
+				<units>Year</units>
+			</aux>
+			<aux name="epsilon escasez" ai_state="C">
+				<doc>Elasticidad precio de la demanda por escasez del producto.</doc>
+				<eqn>0.85</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="oferta minima" ai_state="C">
+				<doc>Piso de oferta para evitar singularidades por division entre cero.</doc>
+				<eqn>500</eqn>
+				<units>kg/Year</units>
+			</aux>
+			<aux name="tau precio" ai_state="C">
+				<doc>Retraso en el ajuste del precio percibido hacia el precio de mercado.</doc>
+				<eqn>0.5</eqn>
+				<units>Year</units>
+			</aux>
+			<aux name="esfuerzo minimo" ai_state="C">
+				<doc>Minimo esfuerzo para calculos per capita seguros.</doc>
+				<eqn>1</eqn>
+				<units>Harvesters</units>
+			</aux>
+			<aux name="tau esfuerzo" ai_state="C">
+				<doc>Tiempo de respuesta de entrada y salida de recolectores.</doc>
+				<eqn>1</eqn>
+				<units>Year</units>
+			</aux>
+			<aux name="pool maximo" ai_state="C">
+				<doc>Poblacion regional maxima disponible para la recoleccion.</doc>
+				<eqn>4000</eqn>
+				<units>Harvesters</units>
+			</aux>
+			<aux name="control acceso max" ai_state="C">
+				<doc>Eficacia maxima del control comunitario sobre recolectores foraneos.</doc>
+				<eqn>0.75</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="tasa erosion base" ai_state="C">
+				<doc>Tasa natural de perdida intergeneracional del conocimiento tradicional.</doc>
+				<eqn>0.04</eqn>
+				<units>1/Year</units>
+			</aux>
+			<aux name="sens mercado erosion" ai_state="C">
+				<doc>Sensibilidad de la perdida de saberes ante presiones de precios altos.</doc>
+				<eqn>0.4</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="refuerzo sello max" ai_state="C">
+				<doc>Fortalecimiento de la transmision de saberes por el sello biocultural.</doc>
+				<eqn>0.5</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="tau censo base" ai_state="C">
+				<doc>Periodo de retraso en los censos ecologicos estatales convencionales.</doc>
+				<eqn>3.5</eqn>
+				<units>Year</units>
+			</aux>
+			<aux name="tau censo comanejo" ai_state="C">
+				<doc>Retraso de monitoreo participativo bajo comanejo.</doc>
+				<eqn>0.5</eqn>
+				<units>Year</units>
+			</aux>
+			<aux name="pi ref" ai_state="C">
+				<doc>Ingreso anual de referencia por recolector (supuesto informado, coherente con p_base y captura por recolector).</doc>
+				<eqn>40000</eqn>
+				<units>MXN/(Harvesters*Year)</units>
+			</aux>
+			<aux name="multa formal" ai_state="C">
+				<doc>Sancion economica esperada ante autoridad ambiental (supuesto informado).</doc>
+				<eqn>25000</eqn>
+				<units>MXN/(Harvesters*Year)</units>
+			</aux>
+			<aux name="prob inspeccion base" ai_state="C">
+				<doc>Probabilidad base de ser fiscalizado por las autoridades.</doc>
+				<eqn>0.04</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="refuerzo comanejo max" ai_state="C">
+				<doc>Eficacia multiplicadora de la vigilancia comunitaria en las sanciones.</doc>
+				<eqn>2</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="prima sello max" ai_state="C">
+				<doc>Sobreprecio obtenido por recolectores cooperadores certificados.</doc>
+				<eqn>0.25</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="penalidad sello max" ai_state="C">
+				<doc>Descuento o castigo comercial a desertores sin sello.</doc>
+				<eqn>0.2</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="omega replicador" ai_state="C">
+				<doc>Velocidad de aprendizaje social en la dinamica de juego evolutivo.</doc>
+				<eqn>1.2</eqn>
+				<units>1/Year</units>
+			</aux>
+			<aux name="cosecha equilibrio" ai_state="C">
+				<doc>Volumen de extraccion anual inicial de equilibrio.</doc>
+				<eqn>e_inicial * q_base * (c_inicial * theta_c + (1 - c_inicial) * theta_d)</eqn>
+				<units>kg/Year</units>
+			</aux>
+			<aux name="mortalidad equilibrio" ai_state="C">
+				<doc>Mortalidad total de biomasa por causas colaterales en equilibrio.</doc>
+				<eqn>cosecha_equilibrio * frac_destructiva_max * (1 - kbio_inicial) * factor_dano_nido + tasa_plaguicidas_agricolas * r_ref + tasa_mortalidad_natural * r_ref</eqn>
+				<units>kg/Year</units>
+			</aux>
+			<aux name="tasa r" ai_state="C">
+				<doc>Tasa intrinseca de recuperacion ecologica calibrada.</doc>
+				<eqn>(cosecha_equilibrio + mortalidad_equilibrio) / (r_ref * (1 - r_ref / k_capacidad) * (r_ref / (r_ref + r_allee)))</eqn>
+				<units>1/Year</units>
+			</aux>
+			<aux name="demanda normal" ai_state="C">
+				<doc>Demanda de consumo regional base en estado estacionario.</doc>
+				<eqn>cosecha_equilibrio</eqn>
+				<units>kg/Year</units>
+			</aux>
+			<aux name="costo unitario esfuerzo" ai_state="C">
+				<doc>Costo de oportunidad y logistica por recolector al ano.</doc>
+				<eqn>p_base * demanda_normal / e_inicial</eqn>
+				<units>MXN/(Harvesters*Year)</units>
+			</aux>
+			<aux name="gamma ostracismo" ai_state="C">
+				<doc>Intensidad calibrada del costo de censura social para mantener equilibrio normativo.</doc>
+				<eqn>p_base * q_base * (theta_d - theta_c) / (pi_ref * c_inicial^2 * kbio_inicial)</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="tasa transmision base" ai_state="C">
+				<doc>Tasa de ensenanza de saberes requerida para compensar la erosion en t0.</doc>
+				<eqn>tasa_erosion_base / (1 - kbio_inicial)</eqn>
+				<units>1/Year</units>
+			</aux>
+			<aux name="activa comanejo" ai_state="C">
+				<doc>Activador temporal de acuerdos comunitarios de comanejo.</doc>
+				<eqn>pol_comanejo * STEP(1, tiempo_inicio_politicas)</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="activa santuarios" ai_state="C">
+				<doc>Activador temporal de zonas de exclusion y reservas biologicas.</doc>
+				<eqn>pol_santuarios_reserva * STEP(1, tiempo_inicio_politicas)</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="activa sello" ai_state="C">
+				<doc>Activador temporal del programa de denominacion y sello biocultural.</doc>
+				<eqn>pol_sello_biocultural * STEP(1, tiempo_inicio_politicas)</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="fraccion santuario efectiva" ai_state="C">
+				<doc>Proporcion de colonias no accesibles a la recoleccion comercial.</doc>
+				<eqn>fraccion_santuario_max * activa_santuarios</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="reduccion sello" ai_state="C">
+				<doc>Efecto directo del sello en erradicar practicas daninas de excavacion.</doc>
+				<eqn>reduccion_sello_max * activa_sello</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="refuerzo sello tek" ai_state="C">
+				<doc>Incentivo educativo y de revalorizacion brindado por la certificacion.</doc>
+				<eqn>refuerzo_sello_max * activa_sello</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="refuerzo comanejo sancion" ai_state="C">
+				<doc>Aumento en la efectividad inspectora gracias al involucramiento campesino.</doc>
+				<eqn>refuerzo_comanejo_max * activa_comanejo</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="prima cooperador sello" ai_state="C">
+				<doc>Prima del sello, reducida por riesgo de inocuidad no cubierto por trazabilidad.</doc>
+				<eqn>prima_sello_max * activa_sello * (1 - riesgo_inocuidad * (1 - efectividad_trazabilidad))</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="penalidad desertor sello" ai_state="C">
+				<doc>Penalidad al producto clandestino, amplificada por riesgo de inocuidad.</doc>
+				<eqn>penalidad_sello_max * activa_sello * (1 + riesgo_inocuidad * peso_penalidad_inocuidad)</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="tau censo oficial" ai_state="C">
+				<doc>Latencia de actualizacion de la percepcion de la autoridad ambiental.</doc>
+				<eqn>tau_censo_base - (tau_censo_base - tau_censo_comanejo) * activa_comanejo</eqn>
+				<units>Year</units>
+			</aux>
+			<aux name="control acceso comanejo" ai_state="C">
+				<doc>Nivel de disuasion institucional frente a la entrada descontrolada de recolectores.</doc>
+				<eqn>control_acceso_max * Fraccion_Cooperadores_C * activa_comanejo</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="cpue c" ai_state="C">
+				<doc>Captura por unidad de esfuerzo para recolectores conservacionistas.</doc>
+				<eqn>q_base * theta_c * factor_densidad_segura</eqn>
+				<units>kg/(Harvesters*Year)</units>
+			</aux>
+			<aux name="cpue d" ai_state="C">
+				<doc>Captura por unidad de esfuerzo para recolectores oportunistas o destructivos.</doc>
+				<eqn>q_base * theta_d * factor_densidad_segura</eqn>
+				<units>kg/(Harvesters*Year)</units>
+			</aux>
+			<aux name="cosecha deseada" ai_state="C">
+				<doc>Volumen que los recolectores extraen de nidos abiertos tras santuarios, estacionalidad y tope adaptativo.</doc>
+				<eqn>cosecha_sin_tope * factor_tope</eqn>
+				<units>kg/Year</units>
+			</aux>
+			<aux name="frac destructiva" ai_state="C">
+				<doc>Proporcion de la recoleccion que destruye la estructura de los nidos subterranos.</doc>
+				<eqn>frac_destructiva_max * (1 - MIN(1, MAX(0, Acervo_Saberes_TEK_Kbio))) * (1 - reduccion_sello)</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="shock demanda gourmet" ai_state="C">
+				<doc>Incremento relativo transitorio o permanente por moda culinaria internacional.</doc>
+				<eqn>intensidad_shock * STEP(1, tiempo_shock)</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="demanda total" ai_state="C">
+				<doc>Demanda agregada de hormiga culona a nivel nacional y global.</doc>
+				<eqn>demanda_normal * (1 + shock_demanda_gourmet)</eqn>
+				<units>kg/Year</units>
+			</aux>
+			<aux name="oferta suavizada" ai_state="C">
+				<doc>Oferta de producto perceptible en plazas de mercado tras retraso de comercializacion.</doc>
+				<eqn>SMTH1(tasa_cosecha_total_h, tau_oferta, demanda_normal)</eqn>
+				<isee:delay_aux/>
+				<units>kg/Year</units>
+			</aux>
+			<aux name="precio mercado pstar" ai_state="C">
+				<doc>Precio dinamico de equilibrio instantaneo por ley de oferta y demanda.</doc>
+				<eqn>p_base * (demanda_total / MAX(oferta_minima, oferta_suavizada))^epsilon_escasez</eqn>
+				<units>MXN/kg</units>
+			</aux>
+			<aux name="ingreso medio esperado" ai_state="C">
+				<doc>Retorno monetario promedio obtenido por recolector activo.</doc>
+				<eqn>Percepcion_Precio_P * (tasa_cosecha_total_h / MAX(esfuerzo_minimo, Esfuerzo_Recolectores_E))</eqn>
+				<units>MXN/(Harvesters*Year)</units>
+			</aux>
+			<aux name="margen relativo" ai_state="C">
+				<doc>Rentabilidad neta del esfuerzo frente a actividades alternativas.</doc>
+				<eqn>(ingreso_medio_esperado - costo_unitario_esfuerzo) / costo_unitario_esfuerzo</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="sancion social ostracismo" ai_state="C">
+				<doc>Costo psicologico y de aislamiento comunitario impuesto a los infractores destructivos.</doc>
+				<eqn>gamma_ostracismo * pi_ref * Fraccion_Cooperadores_C^2 * Acervo_Saberes_TEK_Kbio</eqn>
+				<units>MXN/(Harvesters*Year)</units>
+			</aux>
+			<aux name="multiplicador veda cas" ai_state="C">
+				<doc>Grado de alarma institucional que desencadena operativos de control y multas.</doc>
+				<eqn>MAX(0, 1 - Percepcion_Escasez_Autoridad_Pperc / r_ref)</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="sancion formal estado" ai_state="C">
+				<doc>Esperanza matematica de sancion legal aplicada a recolectores ilegales.</doc>
+				<eqn>multa_formal * prob_inspeccion_base * multiplicador_veda_cas * (1 + refuerzo_comanejo_sancion)</eqn>
+				<units>MXN/(Harvesters*Year)</units>
+			</aux>
+			<aux name="costo sancion total" ai_state="C">
+				<doc>Carga total punitiva que enfrenta un recolector no cooperador.</doc>
+				<eqn>sancion_social_ostracismo + sancion_formal_estado</eqn>
+				<units>MXN/(Harvesters*Year)</units>
+			</aux>
+			<aux name="beneficio cooperador" ai_state="C">
+				<doc>Rendimiento neto de quien practica captura manual respetando los hormigueros.</doc>
+				<eqn>Percepcion_Precio_P * cpue_c * (1 + prima_cooperador_sello) - costo_unitario_esfuerzo</eqn>
+				<units>MXN/(Harvesters*Year)</units>
+			</aux>
+			<aux name="beneficio desertor" ai_state="C">
+				<doc>Rendimiento neto de quien destruye nidos, descontando costos de sanciones.</doc>
+				<eqn>Percepcion_Precio_P * cpue_d * (1 - penalidad_desertor_sello) - costo_unitario_esfuerzo - costo_sancion_total</eqn>
+				<units>MXN/(Harvesters*Year)</units>
+			</aux>
+			<aux name="diferencial beneficio relativo" ai_state="C">
+				<doc>Ventaja comparativa normalizada que impulsa o destruye la cooperacion.</doc>
+				<eqn>(beneficio_cooperador - beneficio_desertor) / pi_ref</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<flow name="tasa regeneracion freg" ai_state="C">
+				<doc>Regeneracion logistica con Allee, modulada por clima (sequia) y eficiencia del hongo simbionte.</doc>
+				<eqn>tasa_r * multiplicador_climatico * factor_hongo * MAX(0, Biomasa_Colonias_R) * MAX(0, 1 - Biomasa_Colonias_R / k_capacidad) * (MAX(0, Biomasa_Colonias_R) / (MAX(0, Biomasa_Colonias_R) + r_allee))</eqn>
+				<non_negative/>
+				<units>kg/Year</units>
+			</flow>
+			<flow name="tasa cosecha total h" ai_state="C">
+				<doc>Extraccion efectiva restringida por la disponibilidad fisica en el paso de tiempo.</doc>
+				<eqn>cosecha_deseada * factor_control_salida</eqn>
+				<non_negative/>
+				<units>kg/Year</units>
+			</flow>
+			<flow name="mortalidad nidos destructiva mdestr" ai_state="C">
+				<doc>Muerte de colonias por excavacion mecanica y envenenamiento agricola.</doc>
+				<eqn>perdida_destructiva_deseada * factor_control_salida</eqn>
+				<non_negative/>
+				<units>kg/Year</units>
+			</flow>
+			<flow name="ajuste precio" ai_state="C">
+				<doc>Ritmo de formacion de expectativas de precios por los agentes.</doc>
+				<eqn>(precio_mercado_pstar - Percepcion_Precio_P) / tau_precio</eqn>
+				<units>MXN/kg/Year</units>
+			</flow>
+			<flow name="tasa entrada recolectores" ai_state="C">
+				<doc>Llegada de nuevos cosecheros atraidos por altos beneficios economicos.</doc>
+				<eqn>(Esfuerzo_Recolectores_E / tau_esfuerzo) * MAX(0, margen_relativo) * (1 - Esfuerzo_Recolectores_E / pool_maximo) * (1 - control_acceso_comanejo)</eqn>
+				<non_negative/>
+				<units>Harvesters/Year</units>
+			</flow>
+			<flow name="tasa salida recolectores" ai_state="C">
+				<doc>Abandono de la actividad por perdidas economicas o agotamiento del recurso.</doc>
+				<eqn>(Esfuerzo_Recolectores_E / tau_esfuerzo) * MAX(0, -margen_relativo)</eqn>
+				<non_negative/>
+				<units>Harvesters/Year</units>
+			</flow>
+			<flow name="erosion biocultural" ai_state="C">
+				<doc>Perdida de conocimiento tradicional acelerada por la codicia y la mercantilizacion extrema.</doc>
+				<eqn>tasa_erosion_base * MAX(0, Acervo_Saberes_TEK_Kbio) * (1 + sens_mercado_erosion * MAX(0, Percepcion_Precio_P / p_base - 1))</eqn>
+				<non_negative/>
+				<units>1/Year</units>
+			</flow>
+			<flow name="transmision intergeneracional" ai_state="C">
+				<doc>Ensenanza practica de abuelos a jovenes sobre cuidado de nidos y tecnicas no destructivas.</doc>
+				<eqn>tasa_transmision_base * MAX(0, Acervo_Saberes_TEK_Kbio) * MAX(0, 1 - Acervo_Saberes_TEK_Kbio) * (Fraccion_Cooperadores_C / c_inicial) * (1 + refuerzo_sello_tek)</eqn>
+				<non_negative/>
+				<units>1/Year</units>
+			</flow>
+			<flow name="tasa actualizacion censo" ai_state="C">
+				<doc>Velocidad con que la entidad regulatoria detecta la variacion real de las poblaciones.</doc>
+				<eqn>(Biomasa_Colonias_R - Percepcion_Escasez_Autoridad_Pperc) / tau_censo_oficial</eqn>
+				<units>kg/Year</units>
+			</flow>
+			<flow name="tasa cambio hacia cooperacion" ai_state="C">
+				<doc>Tasa de conversion de desertores a practicas cooperativas segun la ecuacion del replicador.</doc>
+				<eqn>omega_replicador * Fraccion_Cooperadores_C * (1 - Fraccion_Cooperadores_C) * MAX(0, diferencial_beneficio_relativo)</eqn>
+				<non_negative/>
+				<units>1/Year</units>
+			</flow>
+			<flow name="tasa cambio hacia desercion" ai_state="C">
+				<doc>Tasa de abandono de las normas comunitarias ante mayores ganancias ilegales.</doc>
+				<eqn>omega_replicador * Fraccion_Cooperadores_C * (1 - Fraccion_Cooperadores_C) * MAX(0, -diferencial_beneficio_relativo)</eqn>
+				<non_negative/>
+				<units>1/Year</units>
+			</flow>
+			<stock name="Biomasa Colonias R" ai_state="C">
+				<doc>Biomasa total de colonias reproductoras de Atta mexicana (chicatana) en la region.</doc>
+				<eqn>r_ref</eqn>
+				<inflow>tasa_regeneracion_freg</inflow>
+				<outflow>tasa_cosecha_total_h</outflow>
+				<outflow>mortalidad_nidos_destructiva_mdestr</outflow>
+				<units>kg</units>
+			</stock>
+			<stock name="Esfuerzo Recolectores E" ai_state="C">
+				<doc>Numero de recolectores activos dedicados a la extraccion durante los vuelos nupciales.</doc>
+				<eqn>e_inicial</eqn>
+				<inflow>tasa_entrada_recolectores</inflow>
+				<outflow>tasa_salida_recolectores</outflow>
+				<units>Harvesters</units>
+			</stock>
+			<stock name="Percepcion Precio P" ai_state="C">
+				<doc>Expectativa y memoria colectiva del precio de mercado de la hormiga culona.</doc>
+				<eqn>p_base</eqn>
+				<inflow>ajuste_precio</inflow>
+				<units>MXN/kg</units>
+			</stock>
+			<stock name="Acervo Saberes TEK Kbio" ai_state="C">
+				<doc>Nivel acumulado de conocimiento ecologico tradicional sobre recoleccion no destructiva y conservacion.</doc>
+				<eqn>kbio_inicial</eqn>
+				<inflow>transmision_intergeneracional</inflow>
+				<outflow>erosion_biocultural</outflow>
+				<units>Dimensionless</units>
+			</stock>
+			<stock name="Fraccion Cooperadores C" ai_state="C">
+				<doc>Proporcion de recolectores que practican normas de cosecha sostenible sin danar los nidos.</doc>
+				<eqn>c_inicial</eqn>
+				<inflow>tasa_cambio_hacia_cooperacion</inflow>
+				<outflow>tasa_cambio_hacia_desercion</outflow>
+				<units>Dimensionless</units>
+			</stock>
+			<stock name="Percepcion Escasez Autoridad Pperc" ai_state="C">
+				<doc>Estimacion institucional de la biomasa por parte de la autoridad ambiental CAS.</doc>
+				<eqn>r_ref</eqn>
+				<inflow>tasa_actualizacion_censo</inflow>
+				<units>kg</units>
+			</stock>
+			<aux name="umbral baja densidad" ai_state="C">
+				<doc>Umbral de la transicion sigmoidal de la CPUE a baja densidad.</doc>
+				<eqn>500</eqn>
+				<units>kg</units>
+			</aux>
+			<aux name="factor densidad ref" ai_state="C">
+				<doc>Valor de la transicion de baja densidad en R = r_ref; normaliza para que el factor valga exactamente 1 en equilibrio.</doc>
+				<eqn>(r_ref / (r_ref + umbral_baja_densidad))^(1 - beta_hiperestabilidad)</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="factor densidad segura" ai_state="C">
+				<doc>Hiperestabilidad con transicion suave a baja densidad (CPUE ~ R en el limite R-&gt;0, por lo que dR/dt-&gt;0). Normalizada a 1 en r_ref.</doc>
+				<eqn>(MAX(0, Biomasa_Colonias_R) / r_ref)^beta_hiperestabilidad * (MAX(0, Biomasa_Colonias_R) / (MAX(0, Biomasa_Colonias_R) + umbral_baja_densidad))^(1 - beta_hiperestabilidad) / factor_densidad_ref</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="perdida destructiva deseada" ai_state="C">
+				<doc>Mortalidad de colonias deseada: excavacion/quema, agroquimicos y mortalidad natural (longevidad 15 anos).</doc>
+				<eqn>cosecha_deseada * frac_destructiva * factor_dano_nido + (tasa_plaguicidas_agricolas + tasa_mortalidad_natural) * MAX(0, Biomasa_Colonias_R)</eqn>
+				<units>kg/Year</units>
+			</aux>
+			<aux name="perdida total deseada" ai_state="C">
+				<doc>Suma de salidas simultaneas deseadas del stock de biomasa.</doc>
+				<eqn>cosecha_deseada + perdida_destructiva_deseada</eqn>
+				<units>kg/Year</units>
+			</aux>
+			<aux name="factor control salida" ai_state="C">
+				<doc>Restriccion acoplada: garantiza H + Mdestr &lt;= R/DT. Si la perdida deseada es 0 el factor es 0 pero ambos flujos son 0 igualmente.</doc>
+				<eqn>MIN(1, (MAX(0, Biomasa_Colonias_R) / DT) // perdida_total_deseada)</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="longevidad colonia" ai_state="C">
+				<doc>Longevidad media esperada de una colonia de Atta mexicana (Mintzer, 2018).</doc>
+				<eqn>15</eqn>
+				<units>Year</units>
+			</aux>
+			<aux name="tasa mortalidad natural" ai_state="C">
+				<doc>Mortalidad natural de colonias = inverso de la longevidad media (supuesto de vida media exponencial).</doc>
+				<eqn>1 / longevidad_colonia</eqn>
+				<units>1/Year</units>
+			</aux>
+			<aux name="frac cultivos rechazados" ai_state="C">
+				<doc>Fraccion del paisaje bajo cultivos rechazados por Atta (Coffea arabica, Citrus reticulata) donde se aplican agroquimicos. Supuesto informado; la hormiga prefiere vegetacion nativa y arbustiva.</doc>
+				<eqn>0.35</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="intensidad plaguicida cultivo" ai_state="C">
+				<doc>Mortalidad anual de nidos expuestos a agroquimicos en cultivos rechazados. Supuesto informado.</doc>
+				<eqn>0.04</eqn>
+				<units>1/Year</units>
+			</aux>
+			<aux name="frac destructiva excavacion" ai_state="C">
+				<doc>Fraccion destructiva basal por excavacion de nidos para extraer alados (supuesto informado).</doc>
+				<eqn>0.25</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="frac paisaje rtq" ai_state="C">
+				<doc>Fraccion de la zona de cosecha manejada con roza, tumba y quema (supuesto informado).</doc>
+				<eqn>0.3</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="incremento destructivo rtq" ai_state="C">
+				<doc>Incremento de la fraccion destructiva por cosecha en parcelas bajo roza-tumba-quema (supuesto informado).</doc>
+				<eqn>0.4</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="procesamiento hongo g dia" ai_state="C">
+				<doc>Biomasa vegetal procesada por el hongo Leucoagaricus gongylophorus en una subcolonia estandar (Vigueras et al., 2017; Infante-Rodriguez et al., 2020).</doc>
+				<eqn>2</eqn>
+				<units>g/Day</units>
+			</aux>
+			<aux name="obreras subcolonia" ai_state="C">
+				<doc>Obreras por subcolonia estandar.</doc>
+				<eqn>500</eqn>
+				<units>Workers</units>
+			</aux>
+			<aux name="dias por ano" ai_state="C">
+				<doc>Conversion calendario.</doc>
+				<eqn>365</eqn>
+				<units>Day/Year</units>
+			</aux>
+			<aux name="g por kg" ai_state="C">
+				<doc>Conversion de masa.</doc>
+				<eqn>1000</eqn>
+				<units>g/kg</units>
+			</aux>
+			<aux name="tasa forrajeo obrera" ai_state="C">
+				<doc>Biomasa vegetal procesada por obrera y ano (~0.00146 kg).</doc>
+				<eqn>procesamiento_hongo_g_dia * dias_por_ano / (g_por_kg * obreras_subcolonia)</eqn>
+				<units>kg/(Workers*Year)</units>
+			</aux>
+			<aux name="tasa forrajeo referencia" ai_state="C">
+				<doc>Tasa de procesamiento usada como ancla de calibracion de tasa_r. Con el valor por defecto el factor de hongo vale 1; sirve como palanca para sensibilidad.</doc>
+				<eqn>0.00146</eqn>
+				<units>kg/(Workers*Year)</units>
+			</aux>
+			<aux name="factor hongo" ai_state="C">
+				<doc>Multiplicador de la tasa de regeneracion por eficiencia de cultivo del hongo simbionte (1 en calibracion).</doc>
+				<eqn>tasa_forrajeo_obrera / tasa_forrajeo_referencia</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="inicio pulso alados" ai_state="C">
+				<doc>Inicio de la temporada de lluvias dentro del ano (principios de mayo) cuando salen los alados (Gomez-Diaz et al., 2023; Katz, 2005).</doc>
+				<eqn>0.33</eqn>
+				<units>Year</units>
+			</aux>
+			<aux name="duracion ventana alados" ai_state="C">
+				<doc>Duracion de la ventana de vuelo nupcial: mayo a julio (3 meses).</doc>
+				<eqn>0.25</eqn>
+				<units>Year</units>
+			</aux>
+			<aux name="periodo anual" ai_state="C">
+				<doc>Periodo del ciclo estacional.</doc>
+				<eqn>1</eqn>
+				<units>Year</units>
+			</aux>
+			<aux name="amplitud estacional" ai_state="C">
+				<doc>Amplitud de la estacionalidad de la cosecha (media anual = 1, preserva el equilibrio promedio). Supuesto informado.</doc>
+				<eqn>0.8</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="fase estacional" ai_state="C">
+				<doc>Fase para que el maximo de cosecha ocurra a mitad de la ventana mayo-julio.</doc>
+				<eqn>inicio_pulso_alados + duracion_ventana_alados / 2 - periodo_anual / 4</eqn>
+				<units>Year</units>
+			</aux>
+			<aux name="factor estacional" ai_state="C">
+				<doc>Multiplicador estacional de la cosecha deseada, pico en temporada de lluvias.</doc>
+				<eqn>1 + amplitud_estacional * SIN(2 * PI * (TIME - fase_estacional) / periodo_anual)</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="anio boom gastronomico" ai_state="C">
+				<doc>Ano de inicio del boom gastronomico (Veracruz, Oaxaca, Puebla).</doc>
+				<eqn>4</eqn>
+				<units>Year</units>
+			</aux>
+			<aux name="contraccion idoneidad max" ai_state="C">
+				<doc>Contraccion maxima de idoneidad climatica hacia fin de siglo con altas emisiones (Gomez-Diaz et al., 2023).</doc>
+				<eqn>0.6</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="horizonte proyeccion" ai_state="C">
+				<doc>Anos entre t=0 (~2025) y fin de siglo; la contraccion crece linealmente.</doc>
+				<eqn>75</eqn>
+				<units>Year</units>
+			</aux>
+			<aux name="periodo sequia" ai_state="C">
+				<doc>Periodo de recurrencia de sequias severas (tipo ENSO, supuesto).</doc>
+				<eqn>5</eqn>
+				<units>Year</units>
+			</aux>
+			<aux name="fase sequia" ai_state="C">
+				<doc>Desfase del primer episodio de sequia.</doc>
+				<eqn>2</eqn>
+				<units>Year</units>
+			</aux>
+			<aux name="indice sequia" ai_state="C">
+				<doc>Intensidad de sequia 0-1 (pulsos ciclicos).</doc>
+				<eqn>MAX(0, SIN(2 * PI * (TIME - fase_sequia) / periodo_sequia))</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="multiplicador climatico" ai_state="C">
+				<doc>Multiplicador de tasa_r: contraccion de idoneidad progresiva, expresada en periodos de sequia. Vale 1 en t=0.</doc>
+				<eqn>1 - contraccion_idoneidad_max * MIN(1, TIME / horizonte_proyeccion) * indice_sequia</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="frac zona periurbana" ai_state="C">
+				<doc>Fraccion del producto proveniente de zonas periurbanas con riesgo de plaguicidas y metales pesados como plomo (supuesto informado).</doc>
+				<eqn>0.25</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="prob contaminacion" ai_state="C">
+				<doc>Probabilidad de que lotes periurbanos excedan limites de inocuidad (supuesto informado).</doc>
+				<eqn>0.4</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="riesgo inocuidad" ai_state="C">
+				<doc>Ponderacion de inocuidad: proporcion del mercado expuesta a contaminacion.</doc>
+				<eqn>frac_zona_periurbana * prob_contaminacion</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="efectividad trazabilidad" ai_state="C">
+				<doc>Capacidad del sello de aislar lotes contaminados mediante trazabilidad ambiental.</doc>
+				<eqn>0.7</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="peso penalidad inocuidad" ai_state="C">
+				<doc>Amplificacion de la penalidad al producto clandestino por riesgo de inocuidad.</doc>
+				<eqn>2</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="pol tope cosecha" ai_state="C">
+				<doc>Switch para activar el tope de cosecha adaptativo (cuota proporcional a la biomasa percibida por la autoridad).</doc>
+				<eqn>1</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="tasa extraccion max" ai_state="C">
+				<doc>Fraccion maxima anual de la biomasa percibida que puede cosecharse bajo el tope. Supuesto: inferior al 35% de extraccion de equilibrio y al ~50% que impone el shock.</doc>
+				<eqn>0.25</eqn>
+				<units>1/Year</units>
+			</aux>
+			<aux name="activa tope" ai_state="C">
+				<doc>Activador temporal del tope de cosecha.</doc>
+				<eqn>pol_tope_cosecha * STEP(1, tiempo_inicio_politicas)</eqn>
+				<units>Dimensionless</units>
+			</aux>
+			<aux name="cosecha sin tope" ai_state="C">
+				<doc>Cosecha deseada antes de aplicar el tope.</doc>
+				<eqn>Esfuerzo_Recolectores_E * (Fraccion_Cooperadores_C * cpue_c + (1 - Fraccion_Cooperadores_C) * cpue_d) * (1 - fraccion_santuario_efectiva) * factor_estacional</eqn>
+				<units>kg/Year</units>
+			</aux>
+			<aux name="tope cosecha kg" ai_state="C">
+				<doc>Cuota anual = tasa maxima por biomasa percibida (con el retraso del censo oficial).</doc>
+				<eqn>tasa_extraccion_max * Percepcion_Escasez_Autoridad_Pperc</eqn>
+				<units>kg/Year</units>
+			</aux>
+			<aux name="factor tope" ai_state="C">
+				<doc>Reduccion proporcional de la cosecha cuando la deseada excede la cuota; 1 si el tope esta inactivo.</doc>
+				<eqn>1 - activa_tope + activa_tope * MIN(1, tope_cosecha_kg // cosecha_sin_tope)</eqn>
+				<units>Dimensionless</units>
+			</aux>
+		</variables>
+		<views>
+			<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+				<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:loop_indicator color="black" background="white" vertical_text_align="top" font_size="12pt"/>
+				<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+				<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+					<isee:series_styles>
+						<isee:series_style color="blue" thickness="1"/>
+						<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF7F00" thickness="1"/>
+						<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF007F" thickness="1"/>
+						<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="black" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#C8C8C8" thickness="1"/>
+					</isee:series_styles>
+				</graph>
+				<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+				<button color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595"/>
+				<isee:annotation color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595" popup_corner_radius="0" popup_background_color="#FFFECF"/>
+				<slider color="#0075FF" background="#E0E0E0" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" vertical="false" isee:fancy_appearance="false" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
+				<isee:stacked_container color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="0" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
+				<isee:dual_slider color="#66CC66" background="silver" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
+				<isee:sim_speed_slider color="black" background="white"/>
+				<isee:time_slider color="#E95F74" background="silver"/>
+				<isee:pie_input color="black" background="white" font_size="12pt" legend_position="bottom" isee:transparent="false"/>
+				<knob color="#66CC66" background="#E0E0E0" font_size="12pt" label_side="bottom" wrap_title="true"/>
+				<numeric_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
+				<isee:dropdown_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
+				<switch color="black" background="#E0E0E0" font_size="12pt" label_side="top" wrap_title="true" isee:appearance="switch" isee:on_color="green"/>
+				<options color="black" background="white" appearance="radio-buttons" arrangement="vertical"/>
+				<graphical_input color="black" background="#E0E0E0" font_size="12pt" isee:show_hover_tip="true"/>
+				<group_input color="black" background="#E0E0E0" font_size="12pt"/>
+				<lamp color="black" background="white" font_size="9pt"/>
+				<gauge color="black" background="white" font_size="9pt" needle_color="#F09F72" bar_color="#EEEEEE" bar_progress_color="black" appearance="radial" num_major_ticks="11" num_minor_ticks="1" show_numeric_value="true"/>
+				<isee:spatial_map color="black" background="white" font_size="12pt"/>
+				<isee:animation_object color="black" background="white" font_size="12pt"/>
+				<isee:navigation_widget color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="6" appearance="tabs" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
+				<isee:shape color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid" opacity="1" transparent_background="true" corner_radius="1"/>
+				<isee:selector color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
+				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+			</style>
+			<view isee:show_pages="false" background="white" page_width="768" page_height="588" isee:page_cols="27" isee:page_rows="35" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+					<stock color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
+						<shape type="rectangle" width="45" height="35"/>
+					</stock>
+					<flow color="blue" background="white" font_color="blue" font_size="9pt" label_side="bottom">
+						<shape type="circle" radius="18"/>
+					</flow>
+					<isee:placeholder color="#228B22" background="white" font_color="#228B22" font_size="9pt" label_side="bottom"/>
+					<module color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
+						<shape type="rectangle" width="55" height="45"/>
+					</module>
+					<aux color="blue" background="white" font_color="blue" font_size="9pt" label_side="bottom">
+						<shape type="circle" radius="18"/>
+					</aux>
+					<group color="red" background="white" font_color="red" font_size="9pt"/>
+					<connector color="#FF007F" background="white" font_color="#FF007F" font_size="9pt" isee:thickness="1"/>
+					<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+					<isee:loop_indicator color="black" background="white" vertical_text_align="top" font_size="12pt"/>
+					<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+					<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+						<isee:series_styles>
+							<isee:series_style color="blue" thickness="1"/>
+							<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#FF7F00" thickness="1"/>
+							<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#FF007F" thickness="1"/>
+							<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="black" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#C8C8C8" thickness="1"/>
+						</isee:series_styles>
+					</graph>
+					<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+				</style>
+				<aux x="1524.13" y="650.5" name="r ref"/>
+				<aux x="1102.13" y="539.5" name="e inicial"/>
+				<aux x="1088.13" y="1804.5" name="c inicial"/>
+				<aux x="1338.13" y="780.5" name="kbio inicial"/>
+				<aux x="1273.1" y="1409.98" name="p base"/>
+				<aux x="91.13" y="783.5" name="r allee"/>
+				<aux x="498.157" y="469.25" name="k capacidad"/>
+				<aux x="676.13" y="656.5" name="beta hiperestabilidad"/>
+				<aux x="1199.13" y="512.5" name="q base"/>
+				<aux x="1008.13" y="376.5" name="theta c"/>
+				<aux x="962.13" y="657.5" name="theta d"/>
+				<aux x="1066.13" y="798.5" name="frac destructiva max"/>
+				<aux x="761.13" y="758.5" name="factor dano nido"/>
+				<aux x="944.13" y="765.5" name="tasa plaguicidas agricolas"/>
+				<aux x="606.13" y="1702.5" name="pol comanejo"/>
+				<aux x="136.13" y="1280.5" name="pol santuarios reserva"/>
+				<aux x="285.13" y="1327.5" name="pol sello biocultural"/>
+				<aux x="546.13" y="1463.5" name="tiempo inicio politicas"/>
+				<aux x="217.13" y="1122.5" name="fraccion santuario max"/>
+				<aux x="686.13" y="1519.5" name="reduccion sello max"/>
+				<aux x="923.13" y="145.5" name="tiempo shock"/>
+				<aux x="784.13" y="85.5" name="intensidad shock"/>
+				<aux x="905.13" y="302.5" name="tau oferta"/>
+				<aux x="303.13" y="79.5" name="epsilon escasez"/>
+				<aux x="395.13" y="74.5" name="oferta minima"/>
+				<aux x="203.898" y="721.5" name="tau precio"/>
+				<aux x="222.13" y="527.5" name="esfuerzo minimo"/>
+				<aux x="73.13" y="856.5" name="tau esfuerzo"/>
+				<aux x="83.3079" y="926.5" name="pool maximo"/>
+				<aux x="244.13" y="1695.5" name="control acceso max"/>
+				<aux x="1200.13" y="1774.5" name="tasa erosion base"/>
+				<aux x="1248.51" y="1467.67" name="sens mercado erosion"/>
+				<aux x="141.13" y="1345.5" name="refuerzo sello max"/>
+				<aux x="828.13" y="1800.5" name="tau censo base"/>
+				<aux x="650.13" y="1792.5" name="tau censo comanejo"/>
+				<aux x="1009.13" y="1001.5" name="pi ref"/>
+				<aux x="1104.13" y="1665.5" name="multa formal"/>
+				<aux x="997.13" y="1678.5" name="prob inspeccion base"/>
+				<aux x="961.13" y="1792.5" name="refuerzo comanejo max"/>
+				<aux x="232.13" y="1027.5" name="prima sello max"/>
+				<aux x="175.13" y="1198.5" name="penalidad sello max"/>
+				<aux x="606.445" y="1220.78" name="omega replicador"/>
+				<aux x="970.13" y="509.5" name="cosecha equilibrio"/>
+				<aux x="1076.13" y="735.5" name="mortalidad equilibrio"/>
+				<aux x="1084.13" y="624.5" name="tasa r"/>
+				<aux x="949.13" y="231.5" name="demanda normal"/>
+				<aux x="734.13" y="606.5" name="costo unitario esfuerzo"/>
+				<aux x="1087.13" y="895.5" name="gamma ostracismo"/>
+				<aux x="1371.13" y="919.5" name="tasa transmision base"/>
+				<aux x="719.13" y="1678.5" name="activa comanejo"/>
+				<aux x="321.13" y="1245.5" name="activa santuarios"/>
+				<aux x="419.13" y="1222.5" name="activa sello"/>
+				<aux x="303.13" y="1178.5" name="fraccion santuario efectiva"/>
+				<aux x="743.13" y="1463.5" name="reduccion sello"/>
+				<aux x="235.13" y="1409.5" name="refuerzo sello tek"/>
+				<aux x="864.13" y="1672.5" name="refuerzo comanejo sancion"/>
+				<aux x="358.13" y="1031.5" name="prima cooperador sello"/>
+				<aux x="427.13" y="1109.5" name="penalidad desertor sello"/>
+				<aux x="757.13" y="1728.5" name="tau censo oficial"/>
+				<aux x="294.13" y="1578.5" name="control acceso comanejo"/>
+				<aux x="761.13" y="861.5" name="cpue c"/>
+				<aux x="856.13" y="816.5" name="cpue d"/>
+				<aux x="637.13" y="1131.5" name="cosecha deseada"/>
+				<aux x="866.13" y="1459.5" name="frac destructiva"/>
+				<aux x="807.13" y="150.5" name="shock demanda gourmet"/>
+				<aux x="729.13" y="225.5" name="demanda total"/>
+				<aux x="772.13" y="302.5" name="oferta suavizada"/>
+				<aux x="382.13" y="163.5" name="precio mercado pstar"/>
+				<aux x="91.13" y="639.5" name="ingreso medio esperado"/>
+				<aux x="116.13" y="491.5" name="margen relativo"/>
+				<aux x="1045.13" y="1194.5" name="sancion social ostracismo"/>
+				<aux x="1442.13" y="1001.5" name="multiplicador veda cas"/>
+				<aux x="945.13" y="1556.5" name="sancion formal estado"/>
+				<aux x="886.13" y="1107.5" name="costo sancion total"/>
+				<aux x="604.13" y="995.5" name="beneficio cooperador"/>
+				<aux x="717.13" y="1027.5" name="beneficio desertor"/>
+				<aux x="773.13" y="1107.5" name="diferencial beneficio relativo"/>
+				<flow label_side="bottom" x="603.88" y="448.5" name="tasa regeneracion freg">
+					<pts>
+						<pt x="541.38" y="448.5"/>
+						<pt x="666.38" y="448.5"/>
+					</pts>
+				</flow>
+				<flow label_side="bottom" x="784.38" y="426.75" name="tasa cosecha total h">
+					<pts>
+						<pt x="733.88" y="426.75"/>
+						<pt x="858.88" y="426.75"/>
+					</pts>
+				</flow>
+				<flow label_side="bottom" x="784.38" y="470.25" name="mortalidad nidos destructiva mdestr">
+					<pts>
+						<pt x="733.88" y="470.25"/>
+						<pt x="858.88" y="470.25"/>
+					</pts>
+				</flow>
+				<flow label_side="bottom" x="442.13" y="724.5" name="ajuste precio">
+					<pts>
+						<pt x="373.63" y="724.5"/>
+						<pt x="498.63" y="724.5"/>
+					</pts>
+				</flow>
+				<flow label_side="bottom" x="349.13" y="862.5" name="tasa entrada recolectores">
+					<pts>
+						<pt x="286.63" y="862.5"/>
+						<pt x="411.63" y="862.5"/>
+					</pts>
+				</flow>
+				<flow label_side="bottom" x="507.13" y="862.5" name="tasa salida recolectores">
+					<pts>
+						<pt x="456.63" y="862.5"/>
+						<pt x="581.63" y="862.5"/>
+					</pts>
+				</flow>
+				<flow label_side="bottom" x="1137.13" y="1379.5" name="erosion biocultural">
+					<pts>
+						<pt x="1086.63" y="1379.5"/>
+						<pt x="1211.63" y="1379.5"/>
+					</pts>
+				</flow>
+				<flow label_side="bottom" x="979.13" y="1379.5" name="transmision intergeneracional">
+					<pts>
+						<pt x="916.63" y="1379.5"/>
+						<pt x="1041.63" y="1379.5"/>
+					</pts>
+				</flow>
+				<flow label_side="bottom" x="1228.13" y="1130.5" name="tasa actualizacion censo">
+					<pts>
+						<pt x="1159.63" y="1130.5"/>
+						<pt x="1284.63" y="1130.5"/>
+					</pts>
+				</flow>
+				<flow label_side="bottom" x="668.13" y="1287.5" name="tasa cambio hacia cooperacion">
+					<pts>
+						<pt x="605.63" y="1287.5"/>
+						<pt x="730.63" y="1287.5"/>
+					</pts>
+				</flow>
+				<flow label_side="bottom" x="826.13" y="1287.5" name="tasa cambio hacia desercion">
+					<pts>
+						<pt x="775.63" y="1287.5"/>
+						<pt x="900.63" y="1287.5"/>
+					</pts>
+				</flow>
+				<stock x="666.38" y="422.25" width="67.5" height="52.5" name="Biomasa Colonias R"/>
+				<stock x="434.13" y="862.5" name="Esfuerzo Recolectores E"/>
+				<stock x="521.13" y="724.5" name="Percepcion Precio P"/>
+				<stock x="1064.13" y="1379.5" name="Acervo Saberes TEK Kbio"/>
+				<stock x="753.13" y="1287.5" name="Fraccion Cooperadores C"/>
+				<stock x="1307.13" y="1130.5" name="Percepcion Escasez Autoridad Pperc"/>
+				<connector uid="163" polarity="+" isee:polarity_placement="outside" angle="167.196">
+					<isee:documentation>Reasoning:
+El esfuerzo inicial determina el volumen de cosecha en t0.
+
+Polarity Reasoning: 
+Mayor esfuerzo inicial incrementa la cosecha base.</isee:documentation>
+					<isee:reasoning>El esfuerzo inicial determina el volumen de cosecha en t0.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor esfuerzo inicial incrementa la cosecha base.</isee:polarity_reasoning>
+					<from>e_inicial</from>
+					<to>cosecha_equilibrio</to>
+				</connector>
+				<connector uid="164" polarity="+" isee:polarity_placement="outside" angle="225">
+					<isee:documentation>Reasoning:
+La capturabilidad determina el rendimiento extractivo en t0.
+
+Polarity Reasoning: 
+Mayor capturabilidad eleva la cosecha en t0.</isee:documentation>
+					<isee:reasoning>La capturabilidad determina el rendimiento extractivo en t0.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor capturabilidad eleva la cosecha en t0.</isee:polarity_reasoning>
+					<from>
+						<alias uid="165"/>
+					</from>
+					<to>cosecha_equilibrio</to>
+				</connector>
+				<connector uid="166" polarity="-" isee:polarity_placement="outside" angle="194.349">
+					<isee:documentation>Reasoning:
+La proporcion de cooperadores define la mezcla de selectividades en t0.
+
+Polarity Reasoning: 
+Mas cooperadores con menor captura reducen la cosecha de equilibrio.</isee:documentation>
+					<isee:reasoning>La proporcion de cooperadores define la mezcla de selectividades en t0.</isee:reasoning>
+					<isee:polarity_reasoning>Mas cooperadores con menor captura reducen la cosecha de equilibrio.</isee:polarity_reasoning>
+					<from>
+						<alias uid="167"/>
+					</from>
+					<to>cosecha_equilibrio</to>
+				</connector>
+				<connector uid="168" polarity="+" isee:polarity_placement="outside" angle="254.055">
+					<isee:documentation>Reasoning:
+Factor de captura cooperador influye en el equilibrio extractivo.
+
+Polarity Reasoning: 
+Mayor factor eleva la captura de cooperadores.</isee:documentation>
+					<isee:reasoning>Factor de captura cooperador influye en el equilibrio extractivo.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor factor eleva la captura de cooperadores.</isee:polarity_reasoning>
+					<from>theta_c</from>
+					<to>cosecha_equilibrio</to>
+				</connector>
+				<connector uid="169" polarity="+" isee:polarity_placement="outside" angle="86.9059">
+					<isee:documentation>Reasoning:
+Factor de captura destructivo incrementa la cosecha inicial.
+
+Polarity Reasoning: 
+Mayor agresividad extractiva eleva la cosecha en t0.</isee:documentation>
+					<isee:reasoning>Factor de captura destructivo incrementa la cosecha inicial.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor agresividad extractiva eleva la cosecha en t0.</isee:polarity_reasoning>
+					<from>theta_d</from>
+					<to>cosecha_equilibrio</to>
+				</connector>
+				<connector uid="170" polarity="+" isee:polarity_placement="outside" angle="295.128">
+					<isee:documentation>Reasoning:
+La cosecha inicial provoca dano destructivo asociado.
+
+Polarity Reasoning: 
+Mayor cosecha eleva el dano colateral a nidos.</isee:documentation>
+					<isee:reasoning>La cosecha inicial provoca dano destructivo asociado.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor cosecha eleva el dano colateral a nidos.</isee:polarity_reasoning>
+					<from>cosecha_equilibrio</from>
+					<to>mortalidad_equilibrio</to>
+				</connector>
+				<connector uid="171" polarity="+" isee:polarity_placement="outside" angle="80.9807">
+					<isee:documentation>Reasoning:
+Define el potencial maximo de destruccion de nidos.
+
+Polarity Reasoning: 
+Mayor destruccion maxima eleva la mortalidad de nidos.</isee:documentation>
+					<isee:reasoning>Define el potencial maximo de destruccion de nidos.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor destruccion maxima eleva la mortalidad de nidos.</isee:polarity_reasoning>
+					<from>frac_destructiva_max</from>
+					<to>mortalidad_equilibrio</to>
+				</connector>
+				<connector uid="172" polarity="-" isee:polarity_placement="outside" angle="170.254">
+					<isee:documentation>Reasoning:
+El saber tradicional protege los nidos de la destruccion.
+
+Polarity Reasoning: 
+A mayor saber inicial, menor mortalidad en t0.</isee:documentation>
+					<isee:reasoning>El saber tradicional protege los nidos de la destruccion.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor saber inicial, menor mortalidad en t0.</isee:polarity_reasoning>
+					<from>kbio_inicial</from>
+					<to>mortalidad_equilibrio</to>
+				</connector>
+				<connector uid="173" polarity="+" isee:polarity_placement="outside" angle="136.715">
+					<isee:documentation>Reasoning:
+Magnifica las perdidas por excavacion destructiva.
+
+Polarity Reasoning: 
+Mayor factor incrementa la mortalidad de equilibrio.</isee:documentation>
+					<isee:reasoning>Magnifica las perdidas por excavacion destructiva.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor factor incrementa la mortalidad de equilibrio.</isee:polarity_reasoning>
+					<from>
+						<alias uid="174"/>
+					</from>
+					<to>mortalidad_equilibrio</to>
+				</connector>
+				<connector uid="175" polarity="+" isee:polarity_placement="outside" angle="176.87">
+					<isee:documentation>Reasoning:
+Mortalidad exogena por venenos quimicos en la agricultura.
+
+Polarity Reasoning: 
+Mayor uso de agroquimicos eleva la mortalidad.</isee:documentation>
+					<isee:reasoning>Mortalidad exogena por venenos quimicos en la agricultura.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor uso de agroquimicos eleva la mortalidad.</isee:polarity_reasoning>
+					<from>
+						<alias uid="176"/>
+					</from>
+					<to>mortalidad_equilibrio</to>
+				</connector>
+				<connector uid="177" polarity="+" isee:polarity_placement="outside" angle="190.743">
+					<isee:documentation>Reasoning:
+La biomasa base sufre perdidas por plaguicidas.
+
+Polarity Reasoning: 
+A mayor biomasa, mayor exposicion absoluta a venenos.</isee:documentation>
+					<isee:reasoning>La biomasa base sufre perdidas por plaguicidas.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor biomasa, mayor exposicion absoluta a venenos.</isee:polarity_reasoning>
+					<from>r_ref</from>
+					<to>mortalidad_equilibrio</to>
+				</connector>
+				<connector uid="178" polarity="+" isee:polarity_placement="outside" angle="314.75">
+					<isee:documentation>Reasoning:
+La tasa biologica intrinseca debe equilibrar la cosecha de t0.
+
+Polarity Reasoning: 
+A mayor cosecha que compensar, mayor debe ser r.</isee:documentation>
+					<isee:reasoning>La tasa biologica intrinseca debe equilibrar la cosecha de t0.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor cosecha que compensar, mayor debe ser r.</isee:polarity_reasoning>
+					<from>cosecha_equilibrio</from>
+					<to>tasa_r</to>
+				</connector>
+				<connector uid="179" polarity="+" isee:polarity_placement="outside" angle="85.8777">
+					<isee:documentation>Reasoning:
+La tasa intrinseca compensa la mortalidad colateral inicial.
+
+Polarity Reasoning: 
+Mayor mortalidad exige mayor tasa intrinseca de renovacion.</isee:documentation>
+					<isee:reasoning>La tasa intrinseca compensa la mortalidad colateral inicial.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor mortalidad exige mayor tasa intrinseca de renovacion.</isee:polarity_reasoning>
+					<from>mortalidad_equilibrio</from>
+					<to>tasa_r</to>
+				</connector>
+				<connector uid="180" polarity="-" isee:polarity_placement="outside" angle="176.618">
+					<isee:documentation>Reasoning:
+La biomasa de equilibrio amortigua el calculo per capita de r.
+
+Polarity Reasoning: 
+Mayor stock requiere menor tasa r para un mismo balance neto.</isee:documentation>
+					<isee:reasoning>La biomasa de equilibrio amortigua el calculo per capita de r.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor stock requiere menor tasa r para un mismo balance neto.</isee:polarity_reasoning>
+					<from>r_ref</from>
+					<to>tasa_r</to>
+				</connector>
+				<connector uid="181" polarity="+" isee:polarity_placement="outside" angle="197.758">
+					<isee:documentation>Reasoning:
+La capacidad de carga determina la saturacion logistica inicial.
+
+Polarity Reasoning: 
+Mayor K relaja la saturacion y reduce la r requerida.</isee:documentation>
+					<isee:reasoning>La capacidad de carga determina la saturacion logistica inicial.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor K relaja la saturacion y reduce la r requerida.</isee:polarity_reasoning>
+					<from>
+						<alias uid="182"/>
+					</from>
+					<to>tasa_r</to>
+				</connector>
+				<connector uid="183" polarity="+" isee:polarity_placement="outside" angle="218.565">
+					<isee:documentation>Reasoning:
+El umbral Allee influye en la penalizacion reproductiva.
+
+Polarity Reasoning: 
+Mayor umbral Allee exige mayor r para sostener el equilibrio.</isee:documentation>
+					<isee:reasoning>El umbral Allee influye en la penalizacion reproductiva.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor umbral Allee exige mayor r para sostener el equilibrio.</isee:polarity_reasoning>
+					<from>
+						<alias uid="184"/>
+					</from>
+					<to>tasa_r</to>
+				</connector>
+				<connector uid="185" polarity="+" isee:polarity_placement="outside" angle="94.3199">
+					<isee:documentation>Reasoning:
+La demanda base se calibra igual a la oferta de equilibrio.
+
+Polarity Reasoning: 
+Mayor cosecha inicial implica mayor demanda de absorcion.</isee:documentation>
+					<isee:reasoning>La demanda base se calibra igual a la oferta de equilibrio.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor cosecha inicial implica mayor demanda de absorcion.</isee:polarity_reasoning>
+					<from>cosecha_equilibrio</from>
+					<to>demanda_normal</to>
+				</connector>
+				<connector uid="186" polarity="+" isee:polarity_placement="outside" angle="349.066">
+					<isee:documentation>Reasoning:
+Determina el valor del ingreso total que equilibra los costos.
+
+Polarity Reasoning: 
+A mayor precio base, mayor costo de equilibrio estimado.</isee:documentation>
+					<isee:reasoning>Determina el valor del ingreso total que equilibra los costos.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor precio base, mayor costo de equilibrio estimado.</isee:polarity_reasoning>
+					<from>
+						<alias uid="187"/>
+					</from>
+					<to>costo_unitario_esfuerzo</to>
+				</connector>
+				<connector uid="188" polarity="+" isee:polarity_placement="outside" angle="67.1663">
+					<isee:documentation>Reasoning:
+Volumen de ventas que sustenta los costos en t0.
+
+Polarity Reasoning: 
+Mayor demanda eleva el costo unitario de equilibrio.</isee:documentation>
+					<isee:reasoning>Volumen de ventas que sustenta los costos en t0.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor demanda eleva el costo unitario de equilibrio.</isee:polarity_reasoning>
+					<from>
+						<alias uid="189"/>
+					</from>
+					<to>costo_unitario_esfuerzo</to>
+				</connector>
+				<connector uid="190" polarity="-" isee:polarity_placement="outside" angle="291.161">
+					<isee:documentation>Reasoning:
+Distribucion de costos entre la flota de cosecheros.
+
+Polarity Reasoning: 
+Mayor numero de recolectores reduce el ingreso y costo por agente.</isee:documentation>
+					<isee:reasoning>Distribucion de costos entre la flota de cosecheros.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor numero de recolectores reduce el ingreso y costo por agente.</isee:polarity_reasoning>
+					<from>
+						<alias uid="191"/>
+					</from>
+					<to>costo_unitario_esfuerzo</to>
+				</connector>
+				<connector uid="192" polarity="+" isee:polarity_placement="outside" angle="6.65443">
+					<isee:documentation>Reasoning:
+El beneficio de desertar depende del precio del producto.
+
+Polarity Reasoning: 
+Mayor precio exige mayor sancion social para equilibrar.</isee:documentation>
+					<isee:reasoning>El beneficio de desertar depende del precio del producto.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor precio exige mayor sancion social para equilibrar.</isee:polarity_reasoning>
+					<from>
+						<alias uid="193"/>
+					</from>
+					<to>gamma_ostracismo</to>
+				</connector>
+				<connector uid="194" polarity="+" isee:polarity_placement="outside" angle="122.932">
+					<isee:documentation>Reasoning:
+Determina la brecha extractiva entre desertor y cooperador.
+
+Polarity Reasoning: 
+Mayor captura base eleva la ganancia que debe castigarse.</isee:documentation>
+					<isee:reasoning>Determina la brecha extractiva entre desertor y cooperador.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor captura base eleva la ganancia que debe castigarse.</isee:polarity_reasoning>
+					<from>
+						<alias uid="195"/>
+					</from>
+					<to>gamma_ostracismo</to>
+				</connector>
+				<connector uid="196" polarity="+" isee:polarity_placement="outside" angle="297.709">
+					<isee:documentation>Reasoning:
+Intensidad de captura del desertor.
+
+Polarity Reasoning: 
+Mayor agresividad del desertor incrementa el castigo requerido.</isee:documentation>
+					<isee:reasoning>Intensidad de captura del desertor.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor agresividad del desertor incrementa el castigo requerido.</isee:polarity_reasoning>
+					<from>theta_d</from>
+					<to>gamma_ostracismo</to>
+				</connector>
+				<connector uid="197" polarity="-" isee:polarity_placement="outside" angle="343.887">
+					<isee:documentation>Reasoning:
+Intensidad de captura del cooperador.
+
+Polarity Reasoning: 
+Mayor eficacia cooperadora reduce la brecha y la sancion requerida.</isee:documentation>
+					<isee:reasoning>Intensidad de captura del cooperador.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor eficacia cooperadora reduce la brecha y la sancion requerida.</isee:polarity_reasoning>
+					<from>
+						<alias uid="198"/>
+					</from>
+					<to>gamma_ostracismo</to>
+				</connector>
+				<connector uid="199" polarity="-" isee:polarity_placement="outside" angle="53.6525">
+					<isee:documentation>Reasoning:
+Ingreso anual de referencia para normalizar utilidades.
+
+Polarity Reasoning: 
+Mayor ingreso de referencia reduce la intensidad calibrada.</isee:documentation>
+					<isee:reasoning>Ingreso anual de referencia para normalizar utilidades.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor ingreso de referencia reduce la intensidad calibrada.</isee:polarity_reasoning>
+					<from>pi_ref</from>
+					<to>gamma_ostracismo</to>
+				</connector>
+				<connector uid="200" polarity="-" isee:polarity_placement="outside" angle="330.164">
+					<isee:documentation>Reasoning:
+Fraccion de cooperadores que inflige la presion social.
+
+Polarity Reasoning: 
+Mayor densidad de cooperadores requiere menor coeficiente unitario.</isee:documentation>
+					<isee:reasoning>Fraccion de cooperadores que inflige la presion social.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor densidad de cooperadores requiere menor coeficiente unitario.</isee:polarity_reasoning>
+					<from>
+						<alias uid="201"/>
+					</from>
+					<to>gamma_ostracismo</to>
+				</connector>
+				<connector uid="202" polarity="-" isee:polarity_placement="outside" angle="204.616">
+					<isee:documentation>Reasoning:
+Acervo de normas que da sustento cultural al ostracismo.
+
+Polarity Reasoning: 
+Mayor conocimiento tradicional disminuye la necesidad de hiper-castigo.</isee:documentation>
+					<isee:reasoning>Acervo de normas que da sustento cultural al ostracismo.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor conocimiento tradicional disminuye la necesidad de hiper-castigo.</isee:polarity_reasoning>
+					<from>kbio_inicial</from>
+					<to>gamma_ostracismo</to>
+				</connector>
+				<connector uid="203" polarity="+" isee:polarity_placement="outside" angle="242.162">
+					<isee:documentation>Reasoning:
+La ensenanza debe contrarrestar la tasa de olvido natural.
+
+Polarity Reasoning: 
+Mayor erosion exige mayor transmision para mantener estabilidad.</isee:documentation>
+					<isee:reasoning>La ensenanza debe contrarrestar la tasa de olvido natural.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor erosion exige mayor transmision para mantener estabilidad.</isee:polarity_reasoning>
+					<from>
+						<alias uid="204"/>
+					</from>
+					<to>tasa_transmision_base</to>
+				</connector>
+				<connector uid="205" polarity="+" isee:polarity_placement="outside" angle="283.355">
+					<isee:documentation>Reasoning:
+El nivel estacionario de saberes define la tasa requerida.
+
+Polarity Reasoning: 
+Mayor saber acumulado requiere mayor esfuerzo de reposicion.</isee:documentation>
+					<isee:reasoning>El nivel estacionario de saberes define la tasa requerida.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor saber acumulado requiere mayor esfuerzo de reposicion.</isee:polarity_reasoning>
+					<from>kbio_inicial</from>
+					<to>tasa_transmision_base</to>
+				</connector>
+				<connector uid="206" polarity="+" isee:polarity_placement="outside" angle="11.9908">
+					<isee:documentation>Reasoning:
+Interruptor politico que activa o desactiva la gobernanza compartida.
+
+Polarity Reasoning: 
+El cambio a 1 activa la politica tras el tiempo de inicio.</isee:documentation>
+					<isee:reasoning>Interruptor politico que activa o desactiva la gobernanza compartida.</isee:reasoning>
+					<isee:polarity_reasoning>El cambio a 1 activa la politica tras el tiempo de inicio.</isee:polarity_reasoning>
+					<from>pol_comanejo</from>
+					<to>activa_comanejo</to>
+				</connector>
+				<connector uid="207" polarity="-" isee:polarity_placement="outside" angle="308.822">
+					<isee:documentation>Reasoning:
+Fija el escalon temporal de inicio del comanejo.
+
+Polarity Reasoning: 
+Un retraso temporal posterga la activacion.</isee:documentation>
+					<isee:reasoning>Fija el escalon temporal de inicio del comanejo.</isee:reasoning>
+					<isee:polarity_reasoning>Un retraso temporal posterga la activacion.</isee:polarity_reasoning>
+					<from>tiempo_inicio_politicas</from>
+					<to>activa_comanejo</to>
+				</connector>
+				<connector uid="208" polarity="+" isee:polarity_placement="outside" angle="10.7131">
+					<isee:documentation>Reasoning:
+Interruptor de reservas ecologicas.
+
+Polarity Reasoning: 
+Activa la proteccion territorial de nidos.</isee:documentation>
+					<isee:reasoning>Interruptor de reservas ecologicas.</isee:reasoning>
+					<isee:polarity_reasoning>Activa la proteccion territorial de nidos.</isee:polarity_reasoning>
+					<from>pol_santuarios_reserva</from>
+					<to>activa_santuarios</to>
+				</connector>
+				<connector uid="209" polarity="-" isee:polarity_placement="outside" angle="135.905">
+					<isee:documentation>Reasoning:
+Escalon de activacion temporal de santuarios.
+
+Polarity Reasoning: 
+Un retraso posterga la creacion de reservas.</isee:documentation>
+					<isee:reasoning>Escalon de activacion temporal de santuarios.</isee:reasoning>
+					<isee:polarity_reasoning>Un retraso posterga la creacion de reservas.</isee:polarity_reasoning>
+					<from>tiempo_inicio_politicas</from>
+					<to>activa_santuarios</to>
+				</connector>
+				<connector uid="210" polarity="+" isee:polarity_placement="outside" angle="38.0816">
+					<isee:documentation>Reasoning:
+Interruptor de la certificacion de origen culona.
+
+Polarity Reasoning: 
+Habilita la prima de mercado y penalidades comerciales.</isee:documentation>
+					<isee:reasoning>Interruptor de la certificacion de origen culona.</isee:reasoning>
+					<isee:polarity_reasoning>Habilita la prima de mercado y penalidades comerciales.</isee:polarity_reasoning>
+					<from>pol_sello_biocultural</from>
+					<to>activa_sello</to>
+				</connector>
+				<connector uid="211" polarity="-" isee:polarity_placement="outside" angle="117.788">
+					<isee:documentation>Reasoning:
+Momento de aplicacion de la norma de certificacion.
+
+Polarity Reasoning: 
+Un retraso posterga la intervencion de mercado.</isee:documentation>
+					<isee:reasoning>Momento de aplicacion de la norma de certificacion.</isee:reasoning>
+					<isee:polarity_reasoning>Un retraso posterga la intervencion de mercado.</isee:polarity_reasoning>
+					<from>tiempo_inicio_politicas</from>
+					<to>activa_sello</to>
+				</connector>
+				<connector uid="212" polarity="+" isee:polarity_placement="outside" angle="326.929">
+					<isee:documentation>Reasoning:
+Capacidad maxima de exclusion territorial.
+
+Polarity Reasoning: 
+Mayor reserva maxima incrementa la proteccion efectiva.</isee:documentation>
+					<isee:reasoning>Capacidad maxima de exclusion territorial.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor reserva maxima incrementa la proteccion efectiva.</isee:polarity_reasoning>
+					<from>fraccion_santuario_max</from>
+					<to>fraccion_santuario_efectiva</to>
+				</connector>
+				<connector uid="213" polarity="+" isee:polarity_placement="outside" angle="105.038">
+					<isee:documentation>Reasoning:
+Estado de implementacion de los santuarios.
+
+Polarity Reasoning: 
+Al activarse pasa de 0 al porcentaje disenado.</isee:documentation>
+					<isee:reasoning>Estado de implementacion de los santuarios.</isee:reasoning>
+					<isee:polarity_reasoning>Al activarse pasa de 0 al porcentaje disenado.</isee:polarity_reasoning>
+					<from>activa_santuarios</from>
+					<to>fraccion_santuario_efectiva</to>
+				</connector>
+				<connector uid="214" polarity="+" isee:polarity_placement="outside" angle="44.493">
+					<isee:documentation>Reasoning:
+Eficacia del sello en frenar dano.
+
+Polarity Reasoning: 
+Mayor efectividad potencial reduce las practicas destructivas.</isee:documentation>
+					<isee:reasoning>Eficacia del sello en frenar dano.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor efectividad potencial reduce las practicas destructivas.</isee:polarity_reasoning>
+					<from>reduccion_sello_max</from>
+					<to>reduccion_sello</to>
+				</connector>
+				<connector uid="215" polarity="+" isee:polarity_placement="outside" angle="323.357">
+					<isee:documentation>Reasoning:
+Activacion del sello biocultural.
+
+Polarity Reasoning: 
+Al activarse el sello se activa la reduccion de practicas ilegales.</isee:documentation>
+					<isee:reasoning>Activacion del sello biocultural.</isee:reasoning>
+					<isee:polarity_reasoning>Al activarse el sello se activa la reduccion de practicas ilegales.</isee:polarity_reasoning>
+					<from>activa_sello</from>
+					<to>reduccion_sello</to>
+				</connector>
+				<connector uid="216" polarity="+" isee:polarity_placement="outside" angle="325.751">
+					<isee:documentation>Reasoning:
+Poder educativo maximo de la campana del sello.
+
+Polarity Reasoning: 
+Mayor refuerzo aumenta el apoyo a la transmision de saberes.</isee:documentation>
+					<isee:reasoning>Poder educativo maximo de la campana del sello.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor refuerzo aumenta el apoyo a la transmision de saberes.</isee:polarity_reasoning>
+					<from>refuerzo_sello_max</from>
+					<to>refuerzo_sello_tek</to>
+				</connector>
+				<connector uid="217" polarity="+" isee:polarity_placement="outside" angle="17.8189">
+					<isee:documentation>Reasoning:
+Activacion de campanas educativas del sello.
+
+Polarity Reasoning: 
+Activa el multiplicador pedagogico comunitario.</isee:documentation>
+					<isee:reasoning>Activacion de campanas educativas del sello.</isee:reasoning>
+					<isee:polarity_reasoning>Activa el multiplicador pedagogico comunitario.</isee:polarity_reasoning>
+					<from>
+						<alias uid="218"/>
+					</from>
+					<to>refuerzo_sello_tek</to>
+				</connector>
+				<connector uid="219" polarity="+" isee:polarity_placement="outside" angle="128.95">
+					<isee:documentation>Reasoning:
+Eficacia de las rondas campesinas de vigilancia.
+
+Polarity Reasoning: 
+Mayor cooperacion inspectora eleva el riesgo de ser multado.</isee:documentation>
+					<isee:reasoning>Eficacia de las rondas campesinas de vigilancia.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor cooperacion inspectora eleva el riesgo de ser multado.</isee:polarity_reasoning>
+					<from>refuerzo_comanejo_max</from>
+					<to>refuerzo_comanejo_sancion</to>
+				</connector>
+				<connector uid="220" polarity="+" isee:polarity_placement="outside" angle="2.36951">
+					<isee:documentation>Reasoning:
+Puesta en marcha del comanejo institucional-comunitario.
+
+Polarity Reasoning: 
+Incrementa el rigor y la presencia de fiscalizacion en campo.</isee:documentation>
+					<isee:reasoning>Puesta en marcha del comanejo institucional-comunitario.</isee:reasoning>
+					<isee:polarity_reasoning>Incrementa el rigor y la presencia de fiscalizacion en campo.</isee:polarity_reasoning>
+					<from>activa_comanejo</from>
+					<to>refuerzo_comanejo_sancion</to>
+				</connector>
+				<connector uid="221" polarity="+" isee:polarity_placement="outside" angle="358.182">
+					<isee:documentation>Reasoning:
+Sobreprecio maximo pagado por consumidores eticos.
+
+Polarity Reasoning: 
+Mayor prima eleva la recompensa al cooperador.</isee:documentation>
+					<isee:reasoning>Sobreprecio maximo pagado por consumidores eticos.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor prima eleva la recompensa al cooperador.</isee:polarity_reasoning>
+					<from>prima_sello_max</from>
+					<to>prima_cooperador_sello</to>
+				</connector>
+				<connector uid="222" polarity="+" isee:polarity_placement="outside" angle="107.712">
+					<isee:documentation>Reasoning:
+Activacion del canal de comercializacion justa.
+
+Polarity Reasoning: 
+Otorga la prima de mercado a quienes no danan hormigueros.</isee:documentation>
+					<isee:reasoning>Activacion del canal de comercializacion justa.</isee:reasoning>
+					<isee:polarity_reasoning>Otorga la prima de mercado a quienes no danan hormigueros.</isee:polarity_reasoning>
+					<from>activa_sello</from>
+					<to>prima_cooperador_sello</to>
+				</connector>
+				<connector uid="223" polarity="+" isee:polarity_placement="outside" angle="19.4519">
+					<isee:documentation>Reasoning:
+Castigo comercial a producto clandestino.
+
+Polarity Reasoning: 
+Mayor penalidad reduce el precio pagado a los infractores.</isee:documentation>
+					<isee:reasoning>Castigo comercial a producto clandestino.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor penalidad reduce el precio pagado a los infractores.</isee:polarity_reasoning>
+					<from>penalidad_sello_max</from>
+					<to>penalidad_desertor_sello</to>
+				</connector>
+				<connector uid="224" polarity="+" isee:polarity_placement="outside" angle="85.9504">
+					<isee:documentation>Reasoning:
+Activacion del boicot a producto sin certificado.
+
+Polarity Reasoning: 
+Genera descuento al producto no certificado.</isee:documentation>
+					<isee:reasoning>Activacion del boicot a producto sin certificado.</isee:reasoning>
+					<isee:polarity_reasoning>Genera descuento al producto no certificado.</isee:polarity_reasoning>
+					<from>activa_sello</from>
+					<to>penalidad_desertor_sello</to>
+				</connector>
+				<connector uid="225" polarity="+" isee:polarity_placement="outside" angle="134.599">
+					<isee:documentation>Reasoning:
+Tiempo de retraso institucional inicial.
+
+Polarity Reasoning: 
+Mayor inercia burocratica alarga la demora del censo.</isee:documentation>
+					<isee:reasoning>Tiempo de retraso institucional inicial.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor inercia burocratica alarga la demora del censo.</isee:polarity_reasoning>
+					<from>tau_censo_base</from>
+					<to>tau_censo_oficial</to>
+				</connector>
+				<connector uid="226" polarity="+" isee:polarity_placement="outside" angle="30.8849">
+					<isee:documentation>Reasoning:
+Tiempo rapido de reporte bajo monitoreo campesino.
+
+Polarity Reasoning: 
+Un monitoreo comunitario mas rapido acorta la demora.</isee:documentation>
+					<isee:reasoning>Tiempo rapido de reporte bajo monitoreo campesino.</isee:reasoning>
+					<isee:polarity_reasoning>Un monitoreo comunitario mas rapido acorta la demora.</isee:polarity_reasoning>
+					<from>tau_censo_comanejo</from>
+					<to>tau_censo_oficial</to>
+				</connector>
+				<connector uid="227" polarity="-" isee:polarity_placement="outside" angle="307.235">
+					<isee:documentation>Reasoning:
+El comanejo sustituye la inercia estatal por reportes agiles.
+
+Polarity Reasoning: 
+Al activarse, reduce drasticamente el tiempo de reaccion oficial.</isee:documentation>
+					<isee:reasoning>El comanejo sustituye la inercia estatal por reportes agiles.</isee:reasoning>
+					<isee:polarity_reasoning>Al activarse, reduce drasticamente el tiempo de reaccion oficial.</isee:polarity_reasoning>
+					<from>activa_comanejo</from>
+					<to>tau_censo_oficial</to>
+				</connector>
+				<connector uid="228" polarity="+" isee:polarity_placement="outside" angle="66.8605">
+					<isee:documentation>Reasoning:
+Capacidad de las comunidades para cerrar caminos a foraneos.
+
+Polarity Reasoning: 
+Mayor autoridad local eleva el control territorial.</isee:documentation>
+					<isee:reasoning>Capacidad de las comunidades para cerrar caminos a foraneos.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor autoridad local eleva el control territorial.</isee:polarity_reasoning>
+					<from>control_acceso_max</from>
+					<to>control_acceso_comanejo</to>
+				</connector>
+				<connector uid="229" polarity="+" isee:polarity_placement="outside" angle="113.799">
+					<isee:documentation>Reasoning:
+Se requiere masa critica de cooperadores para hacer cumplir retenes.
+
+Polarity Reasoning: 
+A mayor cooperacion, mayor capacidad real de vigilancia comunitaria.</isee:documentation>
+					<isee:reasoning>Se requiere masa critica de cooperadores para hacer cumplir retenes.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor cooperacion, mayor capacidad real de vigilancia comunitaria.</isee:polarity_reasoning>
+					<from>
+						<alias uid="230"/>
+					</from>
+					<to>control_acceso_comanejo</to>
+				</connector>
+				<connector uid="231" polarity="+" isee:polarity_placement="outside" angle="166.759">
+					<isee:documentation>Reasoning:
+El respaldo formal legitima la accion de control local.
+
+Polarity Reasoning: 
+Activa el control de entrada a zonas de vuelo.</isee:documentation>
+					<isee:reasoning>El respaldo formal legitima la accion de control local.</isee:reasoning>
+					<isee:polarity_reasoning>Activa el control de entrada a zonas de vuelo.</isee:polarity_reasoning>
+					<from>activa_comanejo</from>
+					<to>control_acceso_comanejo</to>
+				</connector>
+				<connector uid="232" polarity="+" isee:polarity_placement="outside" angle="159.873">
+					<isee:documentation>Reasoning:
+Determina el vigor reproductivo de la poblacion de hormigas.
+
+Polarity Reasoning: 
+Mayor tasa r genera mayor nacimiento de colonias por unidad de tiempo.</isee:documentation>
+					<isee:reasoning>Determina el vigor reproductivo de la poblacion de hormigas.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor tasa r genera mayor nacimiento de colonias por unidad de tiempo.</isee:polarity_reasoning>
+					<from>tasa_r</from>
+					<to>tasa_regeneracion_freg</to>
+				</connector>
+				<connector uid="233" polarity="+" isee:polarity_placement="outside" angle="220">
+					<isee:documentation>Reasoning:
+Poblacion reproductora base que produce nuevas reinas.
+
+Polarity Reasoning: 
+Mayor biomasa de colonias incrementa la regeneracion.</isee:documentation>
+					<isee:reasoning>Poblacion reproductora base que produce nuevas reinas.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor biomasa de colonias incrementa la regeneracion.</isee:polarity_reasoning>
+					<from>Biomasa_Colonias_R</from>
+					<to>tasa_regeneracion_freg</to>
+				</connector>
+				<connector uid="234" polarity="+" isee:polarity_placement="outside" angle="11.1042">
+					<isee:documentation>Reasoning:
+Limite superior ambiental para el desarrollo de colonias.
+
+Polarity Reasoning: 
+Mayor capacidad de carga expande el espacio reproductivo.</isee:documentation>
+					<isee:reasoning>Limite superior ambiental para el desarrollo de colonias.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor capacidad de carga expande el espacio reproductivo.</isee:polarity_reasoning>
+					<from>k_capacidad</from>
+					<to>tasa_regeneracion_freg</to>
+				</connector>
+				<connector uid="235" polarity="-" isee:polarity_placement="outside" angle="266.514">
+					<isee:documentation>Reasoning:
+Densidad minima para encuentro de parejas en el vuelo nupcial.
+
+Polarity Reasoning: 
+Mayor umbral Allee deprime la regeneracion a bajas densidades.</isee:documentation>
+					<isee:reasoning>Densidad minima para encuentro de parejas en el vuelo nupcial.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor umbral Allee deprime la regeneracion a bajas densidades.</isee:polarity_reasoning>
+					<from>
+						<alias uid="236"/>
+					</from>
+					<to>tasa_regeneracion_freg</to>
+				</connector>
+				<connector uid="237" polarity="+" isee:polarity_placement="outside" angle="51.2345">
+					<isee:documentation>Reasoning:
+Eficiencia base de captura de la especie.
+
+Polarity Reasoning: 
+Mayor capturabilidad eleva el rendimiento por hora de trabajo.</isee:documentation>
+					<isee:reasoning>Eficiencia base de captura de la especie.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor capturabilidad eleva el rendimiento por hora de trabajo.</isee:polarity_reasoning>
+					<from>
+						<alias uid="238"/>
+					</from>
+					<to>cpue_c</to>
+				</connector>
+				<connector uid="239" polarity="+" isee:polarity_placement="outside" angle="82.0928">
+					<isee:documentation>Reasoning:
+Selectividad no destructiva del cooperador.
+
+Polarity Reasoning: 
+Mayor valor eleva la captura permitida al cooperador.</isee:documentation>
+					<isee:reasoning>Selectividad no destructiva del cooperador.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor valor eleva la captura permitida al cooperador.</isee:polarity_reasoning>
+					<from>
+						<alias uid="240"/>
+					</from>
+					<to>cpue_c</to>
+				</connector>
+				<connector uid="247" polarity="+" isee:polarity_placement="outside" angle="258.092">
+					<isee:documentation>Reasoning:
+Eficiencia base de captura.
+
+Polarity Reasoning: 
+Mayor capturabilidad eleva la extraccion del desertor.</isee:documentation>
+					<isee:reasoning>Eficiencia base de captura.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor capturabilidad eleva la extraccion del desertor.</isee:polarity_reasoning>
+					<from>
+						<alias uid="248"/>
+					</from>
+					<to>cpue_d</to>
+				</connector>
+				<connector uid="249" polarity="+" isee:polarity_placement="outside" angle="356.248">
+					<isee:documentation>Reasoning:
+Agresividad del recolector destructivo que excava nidos.
+
+Polarity Reasoning: 
+Mayor agresividad extractiva aumenta su rendimiento.</isee:documentation>
+					<isee:reasoning>Agresividad del recolector destructivo que excava nidos.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor agresividad extractiva aumenta su rendimiento.</isee:polarity_reasoning>
+					<from>
+						<alias uid="250"/>
+					</from>
+					<to>cpue_d</to>
+				</connector>
+				<connector uid="262" polarity="+" isee:polarity_placement="outside" angle="230.251">
+					<isee:documentation>Reasoning:
+El intento de extraccion define el flujo real si hay biomasa suficiente.
+
+Polarity Reasoning: 
+Mayor intento de cosecha conduce a mayor flujo de extraccion.</isee:documentation>
+					<isee:reasoning>El intento de extraccion define el flujo real si hay biomasa suficiente.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor intento de cosecha conduce a mayor flujo de extraccion.</isee:polarity_reasoning>
+					<from>
+						<alias uid="364"/>
+					</from>
+					<to>tasa_cosecha_total_h</to>
+				</connector>
+				<connector uid="264" polarity="+" isee:polarity_placement="outside" angle="52.5238">
+					<isee:documentation>Reasoning:
+Techo de practicas daninas en ausencia de conocimiento.
+
+Polarity Reasoning: 
+Mayor potencial danino eleva la fraccion destructiva real.</isee:documentation>
+					<isee:reasoning>Techo de practicas daninas en ausencia de conocimiento.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor potencial danino eleva la fraccion destructiva real.</isee:polarity_reasoning>
+					<from>
+						<alias uid="265"/>
+					</from>
+					<to>frac_destructiva</to>
+				</connector>
+				<connector uid="266" polarity="-" isee:polarity_placement="outside" angle="202.001">
+					<isee:documentation>Reasoning:
+El conocimiento ecologico tradicional ensena a cosechar sin danar el nido.
+
+Polarity Reasoning: 
+A mayor saber biocultural, menor adopcion de practicas destructivas.</isee:documentation>
+					<isee:reasoning>El conocimiento ecologico tradicional ensena a cosechar sin danar el nido.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor saber biocultural, menor adopcion de practicas destructivas.</isee:polarity_reasoning>
+					<from>Acervo_Saberes_TEK_Kbio</from>
+					<to>frac_destructiva</to>
+				</connector>
+				<connector uid="267" polarity="-" isee:polarity_placement="outside" angle="1.86262">
+					<isee:documentation>Reasoning:
+La certificacion audita y sanciona las tecnicas agresivas.
+
+Polarity Reasoning: 
+A mayor eficacia del sello, menor fraccion destructiva.</isee:documentation>
+					<isee:reasoning>La certificacion audita y sanciona las tecnicas agresivas.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor eficacia del sello, menor fraccion destructiva.</isee:polarity_reasoning>
+					<from>reduccion_sello</from>
+					<to>frac_destructiva</to>
+				</connector>
+				<connector uid="273" polarity="+" isee:polarity_placement="outside" angle="289.486">
+					<isee:documentation>Reasoning:
+Fuerza del auge de la hormiga como producto de alta cocina.
+
+Polarity Reasoning: 
+Mayor intensidad genera un shock de demanda mas potente.</isee:documentation>
+					<isee:reasoning>Fuerza del auge de la hormiga como producto de alta cocina.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor intensidad genera un shock de demanda mas potente.</isee:polarity_reasoning>
+					<from>intensidad_shock</from>
+					<to>shock_demanda_gourmet</to>
+				</connector>
+				<connector uid="274" polarity="-" isee:polarity_placement="outside" angle="182.468">
+					<isee:documentation>Reasoning:
+Momento de aparicion del boom gastronomico.
+
+Polarity Reasoning: 
+Un retraso en el tiempo posterga la aparicion del choque.</isee:documentation>
+					<isee:reasoning>Momento de aparicion del boom gastronomico.</isee:reasoning>
+					<isee:polarity_reasoning>Un retraso en el tiempo posterga la aparicion del choque.</isee:polarity_reasoning>
+					<from>tiempo_shock</from>
+					<to>shock_demanda_gourmet</to>
+				</connector>
+				<connector uid="275" polarity="+" isee:polarity_placement="outside" angle="178.438">
+					<isee:documentation>Reasoning:
+Nivel base de consumo regional de Santander.
+
+Polarity Reasoning: 
+Mayor demanda normal eleva la demanda agregada total.</isee:documentation>
+					<isee:reasoning>Nivel base de consumo regional de Santander.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor demanda normal eleva la demanda agregada total.</isee:polarity_reasoning>
+					<from>demanda_normal</from>
+					<to>demanda_total</to>
+				</connector>
+				<connector uid="276" polarity="+" isee:polarity_placement="outside" angle="223.877">
+					<isee:documentation>Reasoning:
+Multiplicador por pedidos de exportacion y restaurantes gourmet.
+
+Polarity Reasoning: 
+A mayor shock gastronomico, mayor demanda total agregada.</isee:documentation>
+					<isee:reasoning>Multiplicador por pedidos de exportacion y restaurantes gourmet.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor shock gastronomico, mayor demanda total agregada.</isee:polarity_reasoning>
+					<from>shock_demanda_gourmet</from>
+					<to>demanda_total</to>
+				</connector>
+				<connector uid="277" polarity="+" isee:polarity_placement="outside" angle="95.6307">
+					<isee:documentation>Reasoning:
+La cosecha fisica entra a la cadena de distribucion y acopio.
+
+Polarity Reasoning: 
+Mayor cosecha eleva la disponibilidad comercial tras el retraso.</isee:documentation>
+					<isee:reasoning>La cosecha fisica entra a la cadena de distribucion y acopio.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor cosecha eleva la disponibilidad comercial tras el retraso.</isee:polarity_reasoning>
+					<from>tasa_cosecha_total_h</from>
+					<to>oferta_suavizada</to>
+				</connector>
+				<connector uid="278" polarity="-" isee:polarity_placement="outside" angle="180">
+					<isee:documentation>Reasoning:
+Tiempo de transporte y empaque para la venta.
+
+Polarity Reasoning: 
+Mayor retraso retarda la llegada de hormigas a los mercados.</isee:documentation>
+					<isee:reasoning>Tiempo de transporte y empaque para la venta.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor retraso retarda la llegada de hormigas a los mercados.</isee:polarity_reasoning>
+					<from>tau_oferta</from>
+					<to>oferta_suavizada</to>
+				</connector>
+				<connector uid="279" polarity="+" isee:polarity_placement="outside" angle="201.857">
+					<isee:documentation>Reasoning:
+Valor de referencia inicial para el suavizamiento exponencial.
+
+Polarity Reasoning: 
+Mayor demanda de arranque eleva el piso de oferta inicial.</isee:documentation>
+					<isee:reasoning>Valor de referencia inicial para el suavizamiento exponencial.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor demanda de arranque eleva el piso de oferta inicial.</isee:polarity_reasoning>
+					<from>demanda_normal</from>
+					<to>oferta_suavizada</to>
+				</connector>
+				<connector uid="280" polarity="+" isee:polarity_placement="outside" angle="352.804">
+					<isee:documentation>Reasoning:
+Ancla de precios historicos regionales.
+
+Polarity Reasoning: 
+Mayor precio base incrementa el precio de mercado proporcionalmente.</isee:documentation>
+					<isee:reasoning>Ancla de precios historicos regionales.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor precio base incrementa el precio de mercado proporcionalmente.</isee:polarity_reasoning>
+					<from>
+						<alias uid="281"/>
+					</from>
+					<to>precio_mercado_pstar</to>
+				</connector>
+				<connector uid="282" polarity="+" isee:polarity_placement="outside" angle="169.87">
+					<isee:documentation>Reasoning:
+Presion compradora en los mercados de Bucaramanga y San Gil.
+
+Polarity Reasoning: 
+A mayor demanda, mayor tension y disparo del precio de mercado.</isee:documentation>
+					<isee:reasoning>Presion compradora en los mercados de Bucaramanga y San Gil.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor demanda, mayor tension y disparo del precio de mercado.</isee:polarity_reasoning>
+					<from>demanda_total</from>
+					<to>precio_mercado_pstar</to>
+				</connector>
+				<connector uid="283" polarity="-" isee:polarity_placement="outside" angle="261.69">
+					<isee:documentation>Reasoning:
+Evita singularidades matematicas de precios infinitos.
+
+Polarity Reasoning: 
+Mayor oferta minima pone un limite superior al precio.</isee:documentation>
+					<isee:reasoning>Evita singularidades matematicas de precios infinitos.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor oferta minima pone un limite superior al precio.</isee:polarity_reasoning>
+					<from>oferta_minima</from>
+					<to>precio_mercado_pstar</to>
+				</connector>
+				<connector uid="284" polarity="-" isee:polarity_placement="outside" angle="145.112">
+					<isee:documentation>Reasoning:
+Cantidad fisica de producto disponible para compradores.
+
+Polarity Reasoning: 
+A mayor oferta en plaza, menor precio de mercado.</isee:documentation>
+					<isee:reasoning>Cantidad fisica de producto disponible para compradores.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor oferta en plaza, menor precio de mercado.</isee:polarity_reasoning>
+					<from>oferta_suavizada</from>
+					<to>precio_mercado_pstar</to>
+				</connector>
+				<connector uid="285" polarity="+" isee:polarity_placement="outside" angle="313.243">
+					<isee:documentation>Reasoning:
+Elasticidad e inelasticidad del consumidor ante la escasez.
+
+Polarity Reasoning: 
+Mayor exponente intensifica el incremento de precio ante faltantes.</isee:documentation>
+					<isee:reasoning>Elasticidad e inelasticidad del consumidor ante la escasez.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor exponente intensifica el incremento de precio ante faltantes.</isee:polarity_reasoning>
+					<from>epsilon_escasez</from>
+					<to>precio_mercado_pstar</to>
+				</connector>
+				<connector uid="286" polarity="+" isee:polarity_placement="outside" angle="276.105">
+					<isee:documentation>Reasoning:
+Objetivo hacia el cual converge la percepcion de los cosecheros.
+
+Polarity Reasoning: 
+Un mayor precio de mercado induce ajustes positivos en la percepcion.</isee:documentation>
+					<isee:reasoning>Objetivo hacia el cual converge la percepcion de los cosecheros.</isee:reasoning>
+					<isee:polarity_reasoning>Un mayor precio de mercado induce ajustes positivos en la percepcion.</isee:polarity_reasoning>
+					<from>precio_mercado_pstar</from>
+					<to>ajuste_precio</to>
+				</connector>
+				<connector uid="287" polarity="-" isee:polarity_placement="outside" angle="220">
+					<isee:documentation>Reasoning:
+Nivel actual percibido que genera discrepancia con el mercado.
+
+Polarity Reasoning: 
+Mayor precio percibido reduce la brecha de ajuste al alza.</isee:documentation>
+					<isee:reasoning>Nivel actual percibido que genera discrepancia con el mercado.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor precio percibido reduce la brecha de ajuste al alza.</isee:polarity_reasoning>
+					<from>Percepcion_Precio_P</from>
+					<to>ajuste_precio</to>
+				</connector>
+				<connector uid="288" polarity="-" isee:polarity_placement="outside" angle="359.279">
+					<isee:documentation>Reasoning:
+Inercia en la comunicacion de precios entre intermediarios y recolectores.
+
+Polarity Reasoning: 
+Mayor demora reduce la velocidad del ajuste de expectativas.</isee:documentation>
+					<isee:reasoning>Inercia en la comunicacion de precios entre intermediarios y recolectores.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor demora reduce la velocidad del ajuste de expectativas.</isee:polarity_reasoning>
+					<from>tau_precio</from>
+					<to>ajuste_precio</to>
+				</connector>
+				<connector uid="289" polarity="+" isee:polarity_placement="outside" angle="192.843">
+					<isee:documentation>Reasoning:
+El precio esperado valoriza cada kilogramo cosechado.
+
+Polarity Reasoning: 
+A mayor precio esperado, mayor retorno monetario por recolector.</isee:documentation>
+					<isee:reasoning>El precio esperado valoriza cada kilogramo cosechado.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor precio esperado, mayor retorno monetario por recolector.</isee:polarity_reasoning>
+					<from>
+						<alias uid="290"/>
+					</from>
+					<to>ingreso_medio_esperado</to>
+				</connector>
+				<connector uid="291" polarity="+" isee:polarity_placement="outside" angle="76.6593">
+					<isee:documentation>Reasoning:
+Monto total de kilogramos que se reparten los recolectores.
+
+Polarity Reasoning: 
+Mayor cosecha global eleva el ingreso medio a repartir.</isee:documentation>
+					<isee:reasoning>Monto total de kilogramos que se reparten los recolectores.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor cosecha global eleva el ingreso medio a repartir.</isee:polarity_reasoning>
+					<from>
+						<alias uid="292"/>
+					</from>
+					<to>ingreso_medio_esperado</to>
+				</connector>
+				<connector uid="293" polarity="-" isee:polarity_placement="outside" angle="220.529">
+					<isee:documentation>Reasoning:
+Piso protector para calculos estables.
+
+Polarity Reasoning: 
+Mayor piso actua como cota inferior amortiguadora.</isee:documentation>
+					<isee:reasoning>Piso protector para calculos estables.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor piso actua como cota inferior amortiguadora.</isee:polarity_reasoning>
+					<from>esfuerzo_minimo</from>
+					<to>ingreso_medio_esperado</to>
+				</connector>
+				<connector uid="294" polarity="-" isee:polarity_placement="outside" angle="174.102">
+					<isee:documentation>Reasoning:
+Numero de recolectores entre los cuales se diluye la ganancia.
+
+Polarity Reasoning: 
+A mayor numero de competidores, menor ingreso individual promedio.</isee:documentation>
+					<isee:reasoning>Numero de recolectores entre los cuales se diluye la ganancia.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor numero de competidores, menor ingreso individual promedio.</isee:polarity_reasoning>
+					<from>
+						<alias uid="295"/>
+					</from>
+					<to>ingreso_medio_esperado</to>
+				</connector>
+				<connector uid="296" polarity="+" isee:polarity_placement="outside" angle="100.412">
+					<isee:documentation>Reasoning:
+Ingresos obtenidos por jornada de recoleccion.
+
+Polarity Reasoning: 
+Mayor ingreso eleva la rentabilidad relativa de la actividad.</isee:documentation>
+					<isee:reasoning>Ingresos obtenidos por jornada de recoleccion.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor ingreso eleva la rentabilidad relativa de la actividad.</isee:polarity_reasoning>
+					<from>ingreso_medio_esperado</from>
+					<to>margen_relativo</to>
+				</connector>
+				<connector uid="297" polarity="-" isee:polarity_placement="outside" angle="226.332">
+					<isee:documentation>Reasoning:
+Costo de insumos y costo de oportunidad laboral.
+
+Polarity Reasoning: 
+Mayores costos reducen el margen de ganancia.</isee:documentation>
+					<isee:reasoning>Costo de insumos y costo de oportunidad laboral.</isee:reasoning>
+					<isee:polarity_reasoning>Mayores costos reducen el margen de ganancia.</isee:polarity_reasoning>
+					<from>
+						<alias uid="298"/>
+					</from>
+					<to>margen_relativo</to>
+				</connector>
+				<connector uid="299" polarity="+" isee:polarity_placement="outside" angle="220">
+					<isee:documentation>Reasoning:
+El efecto red e imitacion amplifica la entrada de nuevos agentes.
+
+Polarity Reasoning: 
+Mayor presencia de recolectores atrae a mas personas por contagio social.</isee:documentation>
+					<isee:reasoning>El efecto red e imitacion amplifica la entrada de nuevos agentes.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor presencia de recolectores atrae a mas personas por contagio social.</isee:polarity_reasoning>
+					<from>Esfuerzo_Recolectores_E</from>
+					<to>tasa_entrada_recolectores</to>
+				</connector>
+				<connector uid="300" polarity="-" isee:polarity_placement="outside" angle="27.0956">
+					<isee:documentation>Reasoning:
+Tiempo de decision para entrar a la actividad extractiva.
+
+Polarity Reasoning: 
+Mayor retraso burocratico o de aprendizaje frena la entrada.</isee:documentation>
+					<isee:reasoning>Tiempo de decision para entrar a la actividad extractiva.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor retraso burocratico o de aprendizaje frena la entrada.</isee:polarity_reasoning>
+					<from>
+						<alias uid="301"/>
+					</from>
+					<to>tasa_entrada_recolectores</to>
+				</connector>
+				<connector uid="302" polarity="+" isee:polarity_placement="outside" angle="314.563">
+					<isee:documentation>Reasoning:
+La atraccion de beneficios economicos estimula el arribo de buscadores de renta.
+
+Polarity Reasoning: 
+A mayor margen de ganancia, mayor oleada de nuevos recolectores.</isee:documentation>
+					<isee:reasoning>La atraccion de beneficios economicos estimula el arribo de buscadores de renta.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor margen de ganancia, mayor oleada de nuevos recolectores.</isee:polarity_reasoning>
+					<from>
+						<alias uid="303"/>
+					</from>
+					<to>tasa_entrada_recolectores</to>
+				</connector>
+				<connector uid="304" polarity="+" isee:polarity_placement="outside" angle="13.537">
+					<isee:documentation>Reasoning:
+Tamano maximo de la poblacion activa rural.
+
+Polarity Reasoning: 
+Mayor disponibilidad demografica permite mayor tasa de entrada.</isee:documentation>
+					<isee:reasoning>Tamano maximo de la poblacion activa rural.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor disponibilidad demografica permite mayor tasa de entrada.</isee:polarity_reasoning>
+					<from>pool_maximo</from>
+					<to>tasa_entrada_recolectores</to>
+				</connector>
+				<connector uid="305" polarity="-" isee:polarity_placement="outside" angle="85.6074">
+					<isee:documentation>Reasoning:
+Vigilancia comunitaria que bloquea el libre acceso de agentes externos.
+
+Polarity Reasoning: 
+A mayor control comunitario, menor entrada indiscriminada.</isee:documentation>
+					<isee:reasoning>Vigilancia comunitaria que bloquea el libre acceso de agentes externos.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor control comunitario, menor entrada indiscriminada.</isee:polarity_reasoning>
+					<from>control_acceso_comanejo</from>
+					<to>tasa_entrada_recolectores</to>
+				</connector>
+				<connector uid="306" polarity="+" isee:polarity_placement="outside" angle="40">
+					<isee:documentation>Reasoning:
+Masa de personas susceptibles de retirarse al no ser rentable la zafra.
+
+Polarity Reasoning: 
+Mayor flota activa genera mayor flujo potencial de abandono.</isee:documentation>
+					<isee:reasoning>Masa de personas susceptibles de retirarse al no ser rentable la zafra.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor flota activa genera mayor flujo potencial de abandono.</isee:polarity_reasoning>
+					<from>Esfuerzo_Recolectores_E</from>
+					<to>tasa_salida_recolectores</to>
+				</connector>
+				<connector uid="307" polarity="-" isee:polarity_placement="outside" angle="232.745">
+					<isee:documentation>Reasoning:
+Velocidad con que las personas abandonan la faena improductiva.
+
+Polarity Reasoning: 
+Mayor lentitud de reaccion reduce el ritmo de salida.</isee:documentation>
+					<isee:reasoning>Velocidad con que las personas abandonan la faena improductiva.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor lentitud de reaccion reduce el ritmo de salida.</isee:polarity_reasoning>
+					<from>
+						<alias uid="308"/>
+					</from>
+					<to>tasa_salida_recolectores</to>
+				</connector>
+				<connector uid="309" polarity="-" isee:polarity_placement="outside" angle="117.15">
+					<isee:documentation>Reasoning:
+Perdidas economicas que expulsan recolectores.
+
+Polarity Reasoning: 
+A peor margen relativo, mayor prisa por abandonar la recoleccion.</isee:documentation>
+					<isee:reasoning>Perdidas economicas que expulsan recolectores.</isee:reasoning>
+					<isee:polarity_reasoning>A peor margen relativo, mayor prisa por abandonar la recoleccion.</isee:polarity_reasoning>
+					<from>
+						<alias uid="310"/>
+					</from>
+					<to>tasa_salida_recolectores</to>
+				</connector>
+				<connector uid="311" polarity="+" isee:polarity_placement="outside" angle="196.699">
+					<isee:documentation>Reasoning:
+Ritmo estructural de abandono de tradiciones en la modernidad.
+
+Polarity Reasoning: 
+Mayor desinteres cultural incrementa la perdida de conocimientos.</isee:documentation>
+					<isee:reasoning>Ritmo estructural de abandono de tradiciones en la modernidad.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor desinteres cultural incrementa la perdida de conocimientos.</isee:polarity_reasoning>
+					<from>
+						<alias uid="312"/>
+					</from>
+					<to>erosion_biocultural</to>
+				</connector>
+				<connector uid="313" polarity="+" isee:polarity_placement="outside" angle="40">
+					<isee:documentation>Reasoning:
+El stock de conocimientos disponible para erosionarse.
+
+Polarity Reasoning: 
+A mayor acervo existente, mayor perdida absoluta por desuso.</isee:documentation>
+					<isee:reasoning>El stock de conocimientos disponible para erosionarse.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor acervo existente, mayor perdida absoluta por desuso.</isee:polarity_reasoning>
+					<from>Acervo_Saberes_TEK_Kbio</from>
+					<to>erosion_biocultural</to>
+				</connector>
+				<connector uid="314" polarity="+" isee:polarity_placement="outside" angle="141.634">
+					<isee:documentation>Reasoning:
+Fuerza con que el lucro comercial arrasa las restricciones eticas tradicionales.
+
+Polarity Reasoning: 
+Mayor sensibilidad eleva la degradacion cultural ante precios altos.</isee:documentation>
+					<isee:reasoning>Fuerza con que el lucro comercial arrasa las restricciones eticas tradicionales.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor sensibilidad eleva la degradacion cultural ante precios altos.</isee:polarity_reasoning>
+					<from>sens_mercado_erosion</from>
+					<to>erosion_biocultural</to>
+				</connector>
+				<connector uid="315" polarity="+" isee:polarity_placement="outside" angle="218.29">
+					<isee:documentation>Reasoning:
+Precios astronomicos inducen a olvidar reglas de conservacion para ganar dinero rapido.
+
+Polarity Reasoning: 
+A mayor precio de mercado, mayor desprecio por los saberes de cuidado.</isee:documentation>
+					<isee:reasoning>Precios astronomicos inducen a olvidar reglas de conservacion para ganar dinero rapido.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor precio de mercado, mayor desprecio por los saberes de cuidado.</isee:polarity_reasoning>
+					<from>
+						<alias uid="316"/>
+					</from>
+					<to>erosion_biocultural</to>
+				</connector>
+				<connector uid="317" polarity="-" isee:polarity_placement="outside" angle="167.365">
+					<isee:documentation>Reasoning:
+Nivel base frente al cual se evalua la codicia mercantil.
+
+Polarity Reasoning: 
+Mayor precio base reduce el exceso relativo de precio.</isee:documentation>
+					<isee:reasoning>Nivel base frente al cual se evalua la codicia mercantil.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor precio base reduce el exceso relativo de precio.</isee:polarity_reasoning>
+					<from>p_base</from>
+					<to>erosion_biocultural</to>
+				</connector>
+				<connector uid="318" polarity="+" isee:polarity_placement="outside" angle="229.563">
+					<isee:documentation>Reasoning:
+Capacidad didactica y comunitaria de transmitir practicas sostenibles.
+
+Polarity Reasoning: 
+Mayor dinamismo pedagogico eleva la transmision de saberes.</isee:documentation>
+					<isee:reasoning>Capacidad didactica y comunitaria de transmitir practicas sostenibles.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor dinamismo pedagogico eleva la transmision de saberes.</isee:polarity_reasoning>
+					<from>tasa_transmision_base</from>
+					<to>transmision_intergeneracional</to>
+				</connector>
+				<connector uid="319" polarity="+" isee:polarity_placement="outside" angle="220">
+					<isee:documentation>Reasoning:
+Saber existente que los ancianos pueden compartir con los jovenes.
+
+Polarity Reasoning: 
+Mayor conocimiento acumulado facilita su ensenanza y difusion.</isee:documentation>
+					<isee:reasoning>Saber existente que los ancianos pueden compartir con los jovenes.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor conocimiento acumulado facilita su ensenanza y difusion.</isee:polarity_reasoning>
+					<from>Acervo_Saberes_TEK_Kbio</from>
+					<to>transmision_intergeneracional</to>
+				</connector>
+				<connector uid="320" polarity="+" isee:polarity_placement="outside" angle="337.85">
+					<isee:documentation>Reasoning:
+Los recolectores eticos modelan y ensenan tecnicas limpias a las nuevas generaciones.
+
+Polarity Reasoning: 
+A mayor proporcion de cooperadores, mayor ensenanza activa en el campo.</isee:documentation>
+					<isee:reasoning>Los recolectores eticos modelan y ensenan tecnicas limpias a las nuevas generaciones.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor proporcion de cooperadores, mayor ensenanza activa en el campo.</isee:polarity_reasoning>
+					<from>Fraccion_Cooperadores_C</from>
+					<to>transmision_intergeneracional</to>
+				</connector>
+				<connector uid="321" polarity="-" isee:polarity_placement="outside" angle="15.507">
+					<isee:documentation>Reasoning:
+Fraccion de referencia de la masa social cooperadora.
+
+Polarity Reasoning: 
+Mayor escala de referencia normaliza la exigencia de transmision.</isee:documentation>
+					<isee:reasoning>Fraccion de referencia de la masa social cooperadora.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor escala de referencia normaliza la exigencia de transmision.</isee:polarity_reasoning>
+					<from>
+						<alias uid="322"/>
+					</from>
+					<to>transmision_intergeneracional</to>
+				</connector>
+				<connector uid="323" polarity="+" isee:polarity_placement="outside" angle="2.30906">
+					<isee:documentation>Reasoning:
+Valorizacion del campesino como custodio de la biodiversidad.
+
+Polarity Reasoning: 
+Mayor refuerzo cultural estimula el aprendizaje de los jovenes.</isee:documentation>
+					<isee:reasoning>Valorizacion del campesino como custodio de la biodiversidad.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor refuerzo cultural estimula el aprendizaje de los jovenes.</isee:polarity_reasoning>
+					<from>refuerzo_sello_tek</from>
+					<to>transmision_intergeneracional</to>
+				</connector>
+				<connector uid="324" polarity="+" isee:polarity_placement="outside" angle="179.698">
+					<isee:documentation>Reasoning:
+Realidad biologica que intenta medir el aparato estatal.
+
+Polarity Reasoning: 
+A mayor biomasa real en campo, mayor correccion al alza del censo.</isee:documentation>
+					<isee:reasoning>Realidad biologica que intenta medir el aparato estatal.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor biomasa real en campo, mayor correccion al alza del censo.</isee:polarity_reasoning>
+					<from>
+						<alias uid="325"/>
+					</from>
+					<to>tasa_actualizacion_censo</to>
+				</connector>
+				<connector uid="326" polarity="-" isee:polarity_placement="outside" angle="220">
+					<isee:documentation>Reasoning:
+Cifra oficial actual almacenada en informes y resoluciones.
+
+Polarity Reasoning: 
+Mayor censo registrado reduce la brecha de ajuste al alza.</isee:documentation>
+					<isee:reasoning>Cifra oficial actual almacenada en informes y resoluciones.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor censo registrado reduce la brecha de ajuste al alza.</isee:polarity_reasoning>
+					<from>Percepcion_Escasez_Autoridad_Pperc</from>
+					<to>tasa_actualizacion_censo</to>
+				</connector>
+				<connector uid="327" polarity="-" isee:polarity_placement="outside" angle="51.7751">
+					<isee:documentation>Reasoning:
+Tiempo que tarda la burocracia en procesar datos de campo.
+
+Polarity Reasoning: 
+A mayor lentitud institucional, menor tasa de actualizacion.</isee:documentation>
+					<isee:reasoning>Tiempo que tarda la burocracia en procesar datos de campo.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor lentitud institucional, menor tasa de actualizacion.</isee:polarity_reasoning>
+					<from>tau_censo_oficial</from>
+					<to>tasa_actualizacion_censo</to>
+				</connector>
+				<connector uid="328" polarity="+" isee:polarity_placement="outside" angle="262.004">
+					<isee:documentation>Reasoning:
+Intensidad cultural del reproche colectivo al tramposo.
+
+Polarity Reasoning: 
+Mayor fuerza normativa eleva el costo de ser senalado por la comunidad.</isee:documentation>
+					<isee:reasoning>Intensidad cultural del reproche colectivo al tramposo.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor fuerza normativa eleva el costo de ser senalado por la comunidad.</isee:polarity_reasoning>
+					<from>gamma_ostracismo</from>
+					<to>sancion_social_ostracismo</to>
+				</connector>
+				<connector uid="329" polarity="+" isee:polarity_placement="outside" angle="280.566">
+					<isee:documentation>Reasoning:
+Valor economico relativo asignado al dano reputacional.
+
+Polarity Reasoning: 
+Mayor ingreso base eleva el costo monetarizado de la verguenza comunitaria.</isee:documentation>
+					<isee:reasoning>Valor economico relativo asignado al dano reputacional.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor ingreso base eleva el costo monetarizado de la verguenza comunitaria.</isee:polarity_reasoning>
+					<from>pi_ref</from>
+					<to>sancion_social_ostracismo</to>
+				</connector>
+				<connector uid="330" polarity="+" isee:polarity_placement="outside" angle="357.667">
+					<isee:documentation>Reasoning:
+El castigo social depende del numero de ojos vigilantes que repudian el dano.
+
+Polarity Reasoning: 
+A mayor densidad de vecinos cooperadores, mayor censura e insoportable ostracismo.</isee:documentation>
+					<isee:reasoning>El castigo social depende del numero de ojos vigilantes que repudian el dano.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor densidad de vecinos cooperadores, mayor censura e insoportable ostracismo.</isee:polarity_reasoning>
+					<from>Fraccion_Cooperadores_C</from>
+					<to>sancion_social_ostracismo</to>
+				</connector>
+				<connector uid="331" polarity="+" isee:polarity_placement="outside" angle="75.8638">
+					<isee:documentation>Reasoning:
+El saber etico legitima el reproche ante la destruccion de los nidos sagrados.
+
+Polarity Reasoning: 
+Mayor acervo tradicional fortalece la moral colectiva de sancion.</isee:documentation>
+					<isee:reasoning>El saber etico legitima el reproche ante la destruccion de los nidos sagrados.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor acervo tradicional fortalece la moral colectiva de sancion.</isee:polarity_reasoning>
+					<from>Acervo_Saberes_TEK_Kbio</from>
+					<to>sancion_social_ostracismo</to>
+				</connector>
+				<connector uid="332" polarity="-" isee:polarity_placement="outside" angle="43.698">
+					<isee:documentation>Reasoning:
+Si la autoridad cree que hay abundancia, no decreta vedas ni operativos.
+
+Polarity Reasoning: 
+A mayor biomasa percibida por la autoridad, menor alerta y menor veda.</isee:documentation>
+					<isee:reasoning>Si la autoridad cree que hay abundancia, no decreta vedas ni operativos.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor biomasa percibida por la autoridad, menor alerta y menor veda.</isee:polarity_reasoning>
+					<from>Percepcion_Escasez_Autoridad_Pperc</from>
+					<to>multiplicador_veda_cas</to>
+				</connector>
+				<connector uid="333" polarity="+" isee:polarity_placement="outside" angle="256.85">
+					<isee:documentation>Reasoning:
+Umbral de normalidad institucional para encender las alarmas ecologicas.
+
+Polarity Reasoning: 
+Mayor referencia eleva el liston para decretar alertas.</isee:documentation>
+					<isee:reasoning>Umbral de normalidad institucional para encender las alarmas ecologicas.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor referencia eleva el liston para decretar alertas.</isee:polarity_reasoning>
+					<from>r_ref</from>
+					<to>multiplicador_veda_cas</to>
+				</connector>
+				<connector uid="334" polarity="+" isee:polarity_placement="outside" angle="145.568">
+					<isee:documentation>Reasoning:
+Monto en dinero de la infraccion sancionada por la CAS.
+
+Polarity Reasoning: 
+Mayor multa nominal eleva el riesgo economico del recolector ilegal.</isee:documentation>
+					<isee:reasoning>Monto en dinero de la infraccion sancionada por la CAS.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor multa nominal eleva el riesgo economico del recolector ilegal.</isee:polarity_reasoning>
+					<from>multa_formal</from>
+					<to>sancion_formal_estado</to>
+				</connector>
+				<connector uid="335" polarity="+" isee:polarity_placement="outside" angle="113.085">
+					<isee:documentation>Reasoning:
+Frecuencia de patrullajes policiales y ambientales en epoca de vuelos.
+
+Polarity Reasoning: 
+Mayor patrullaje incrementa el valor esperado del castigo formal.</isee:documentation>
+					<isee:reasoning>Frecuencia de patrullajes policiales y ambientales en epoca de vuelos.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor patrullaje incrementa el valor esperado del castigo formal.</isee:polarity_reasoning>
+					<from>prob_inspeccion_base</from>
+					<to>sancion_formal_estado</to>
+				</connector>
+				<connector uid="336" polarity="+" isee:polarity_placement="outside" angle="228.156">
+					<isee:documentation>Reasoning:
+La declaratoria de veda y escasez intensifica las incautaciones.
+
+Polarity Reasoning: 
+A mayor alarma institucional, mayores operativos y multas efectivas.</isee:documentation>
+					<isee:reasoning>La declaratoria de veda y escasez intensifica las incautaciones.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor alarma institucional, mayores operativos y multas efectivas.</isee:polarity_reasoning>
+					<from>multiplicador_veda_cas</from>
+					<to>sancion_formal_estado</to>
+				</connector>
+				<connector uid="337" polarity="+" isee:polarity_placement="outside" angle="55.0743">
+					<isee:documentation>Reasoning:
+Campesinos informando a los guardaparques sobre infractores foraneos.
+
+Polarity Reasoning: 
+El comanejo eleva exponencialmente la probabilidad de sancion legal.</isee:documentation>
+					<isee:reasoning>Campesinos informando a los guardaparques sobre infractores foraneos.</isee:reasoning>
+					<isee:polarity_reasoning>El comanejo eleva exponencialmente la probabilidad de sancion legal.</isee:polarity_reasoning>
+					<from>refuerzo_comanejo_sancion</from>
+					<to>sancion_formal_estado</to>
+				</connector>
+				<connector uid="338" polarity="+" isee:polarity_placement="outside" angle="151.314">
+					<isee:documentation>Reasoning:
+El reproche vecinal suma al costo global del transgresor.
+
+Polarity Reasoning: 
+Mayor ostracismo incrementa la penalizacion total.</isee:documentation>
+					<isee:reasoning>El reproche vecinal suma al costo global del transgresor.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor ostracismo incrementa la penalizacion total.</isee:polarity_reasoning>
+					<from>sancion_social_ostracismo</from>
+					<to>costo_sancion_total</to>
+				</connector>
+				<connector uid="339" polarity="+" isee:polarity_placement="outside" angle="97.486">
+					<isee:documentation>Reasoning:
+La multa legal suma al desincentivo de violar las normas.
+
+Polarity Reasoning: 
+Mayor castigo legal incrementa el costo total para el desertor.</isee:documentation>
+					<isee:reasoning>La multa legal suma al desincentivo de violar las normas.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor castigo legal incrementa el costo total para el desertor.</isee:polarity_reasoning>
+					<from>sancion_formal_estado</from>
+					<to>costo_sancion_total</to>
+				</connector>
+				<connector uid="340" polarity="+" isee:polarity_placement="outside" angle="253.166">
+					<isee:documentation>Reasoning:
+El precio recibido recompensa los kilogramos extraidos eticamente.
+
+Polarity Reasoning: 
+Mayor precio esperado aumenta las ganancias del cooperador.</isee:documentation>
+					<isee:reasoning>El precio recibido recompensa los kilogramos extraidos eticamente.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor precio esperado aumenta las ganancias del cooperador.</isee:polarity_reasoning>
+					<from>
+						<alias uid="341"/>
+					</from>
+					<to>beneficio_cooperador</to>
+				</connector>
+				<connector uid="342" polarity="+" isee:polarity_placement="outside" angle="200.481">
+					<isee:documentation>Reasoning:
+Eficiencia de captura manual no invasiva.
+
+Polarity Reasoning: 
+Mayor volumen recolectado por el cooperador eleva su beneficio.</isee:documentation>
+					<isee:reasoning>Eficiencia de captura manual no invasiva.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor volumen recolectado por el cooperador eleva su beneficio.</isee:polarity_reasoning>
+					<from>cpue_c</from>
+					<to>beneficio_cooperador</to>
+				</connector>
+				<connector uid="343" polarity="+" isee:polarity_placement="outside" angle="8.32565">
+					<isee:documentation>Reasoning:
+Sobreprecio por producto ecologico y de origen limpio.
+
+Polarity Reasoning: 
+Mayor prima de mercado mejora el ingreso del cooperador.</isee:documentation>
+					<isee:reasoning>Sobreprecio por producto ecologico y de origen limpio.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor prima de mercado mejora el ingreso del cooperador.</isee:polarity_reasoning>
+					<from>prima_cooperador_sello</from>
+					<to>beneficio_cooperador</to>
+				</connector>
+				<connector uid="344" polarity="-" isee:polarity_placement="outside" angle="119.168">
+					<isee:documentation>Reasoning:
+Gastos operativos y esfuerzo invertido en la jornada nocturna.
+
+Polarity Reasoning: 
+Mayores costos reducen la utilidad neta del cooperador.</isee:documentation>
+					<isee:reasoning>Gastos operativos y esfuerzo invertido en la jornada nocturna.</isee:reasoning>
+					<isee:polarity_reasoning>Mayores costos reducen la utilidad neta del cooperador.</isee:polarity_reasoning>
+					<from>
+						<alias uid="345"/>
+					</from>
+					<to>beneficio_cooperador</to>
+				</connector>
+				<connector uid="346" polarity="+" isee:polarity_placement="outside" angle="171.491">
+					<isee:documentation>Reasoning:
+El precio de venta estimula la extraccion intensiva del infractor.
+
+Polarity Reasoning: 
+Mayor precio eleva los ingresos brutos del desertor.</isee:documentation>
+					<isee:reasoning>El precio de venta estimula la extraccion intensiva del infractor.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor precio eleva los ingresos brutos del desertor.</isee:polarity_reasoning>
+					<from>
+						<alias uid="347"/>
+					</from>
+					<to>beneficio_desertor</to>
+				</connector>
+				<connector uid="348" polarity="+" isee:polarity_placement="outside" angle="256.624">
+					<isee:documentation>Reasoning:
+Alta captura lograda abriendo hormigueros con herramientas pesadas.
+
+Polarity Reasoning: 
+Mayor volumen destruido y capturado eleva el ingreso inicial del desertor.</isee:documentation>
+					<isee:reasoning>Alta captura lograda abriendo hormigueros con herramientas pesadas.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor volumen destruido y capturado eleva el ingreso inicial del desertor.</isee:polarity_reasoning>
+					<from>cpue_d</from>
+					<to>beneficio_desertor</to>
+				</connector>
+				<connector uid="349" polarity="-" isee:polarity_placement="outside" angle="15.7887">
+					<isee:documentation>Reasoning:
+Descuento de intermediarios que temen decomisos de producto ilegal.
+
+Polarity Reasoning: 
+Mayor castigo comercial rebaja el beneficio del infractor.</isee:documentation>
+					<isee:reasoning>Descuento de intermediarios que temen decomisos de producto ilegal.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor castigo comercial rebaja el beneficio del infractor.</isee:polarity_reasoning>
+					<from>penalidad_desertor_sello</from>
+					<to>beneficio_desertor</to>
+				</connector>
+				<connector uid="350" polarity="-" isee:polarity_placement="outside" angle="205.074">
+					<isee:documentation>Reasoning:
+Costos en que incurre el desertor para operar en campo.
+
+Polarity Reasoning: 
+Mayores costos reducen el margen neto del desertor.</isee:documentation>
+					<isee:reasoning>Costos en que incurre el desertor para operar en campo.</isee:reasoning>
+					<isee:polarity_reasoning>Mayores costos reducen el margen neto del desertor.</isee:polarity_reasoning>
+					<from>
+						<alias uid="351"/>
+					</from>
+					<to>beneficio_desertor</to>
+				</connector>
+				<connector uid="352" polarity="-" isee:polarity_placement="outside" angle="134.669">
+					<isee:documentation>Reasoning:
+Las multas y el desprecio social merman el incentivo del infractor.
+
+Polarity Reasoning: 
+A mayor sancion global acumulada, menor ganancia neta para el desertor.</isee:documentation>
+					<isee:reasoning>Las multas y el desprecio social merman el incentivo del infractor.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor sancion global acumulada, menor ganancia neta para el desertor.</isee:polarity_reasoning>
+					<from>costo_sancion_total</from>
+					<to>beneficio_desertor</to>
+				</connector>
+				<connector uid="353" polarity="+" isee:polarity_placement="outside" angle="306.466">
+					<isee:documentation>Reasoning:
+Una mayor rentabilidad de la cooperacion inclina la balanza hacia la sostenibilidad.
+
+Polarity Reasoning: 
+Mayor utilidad del cooperador aumenta la ventaja relativa de cooperar.</isee:documentation>
+					<isee:reasoning>Una mayor rentabilidad de la cooperacion inclina la balanza hacia la sostenibilidad.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor utilidad del cooperador aumenta la ventaja relativa de cooperar.</isee:polarity_reasoning>
+					<from>beneficio_cooperador</from>
+					<to>diferencial_beneficio_relativo</to>
+				</connector>
+				<connector uid="354" polarity="-" isee:polarity_placement="outside" angle="324.991">
+					<isee:documentation>Reasoning:
+Si destruir nidos paga mas, se fomenta el parasitismo y la sobreexplotacion.
+
+Polarity Reasoning: 
+Mayor beneficio del desertor destruye la ventaja comparativa de cooperar.</isee:documentation>
+					<isee:reasoning>Si destruir nidos paga mas, se fomenta el parasitismo y la sobreexplotacion.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor beneficio del desertor destruye la ventaja comparativa de cooperar.</isee:polarity_reasoning>
+					<from>beneficio_desertor</from>
+					<to>diferencial_beneficio_relativo</to>
+				</connector>
+				<connector uid="355" polarity="-" isee:polarity_placement="outside" angle="204.187">
+					<isee:documentation>Reasoning:
+Escala economica que normaliza la magnitud de la presion evolutiva.
+
+Polarity Reasoning: 
+Mayor ingreso de referencia amortigua el impacto de brechas absolutas.</isee:documentation>
+					<isee:reasoning>Escala economica que normaliza la magnitud de la presion evolutiva.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor ingreso de referencia amortigua el impacto de brechas absolutas.</isee:polarity_reasoning>
+					<from>pi_ref</from>
+					<to>diferencial_beneficio_relativo</to>
+				</connector>
+				<connector uid="356" polarity="+" isee:polarity_placement="outside" angle="312.754">
+					<isee:documentation>Reasoning:
+Velocidad con que las personas imitan el comportamiento exitoso.
+
+Polarity Reasoning: 
+Mayor velocidad de aprendizaje acelera el retorno a la cooperacion.</isee:documentation>
+					<isee:reasoning>Velocidad con que las personas imitan el comportamiento exitoso.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor velocidad de aprendizaje acelera el retorno a la cooperacion.</isee:polarity_reasoning>
+					<from>omega_replicador</from>
+					<to>tasa_cambio_hacia_cooperacion</to>
+				</connector>
+				<connector uid="357" polarity="+" isee:polarity_placement="outside" angle="220">
+					<isee:documentation>Reasoning:
+Dinamica de juego repetido donde el encuentro entre pares ensena la norma.
+
+Polarity Reasoning: 
+Mayor fraccion de cooperadores facilita la ensenanza y conversion de otros.</isee:documentation>
+					<isee:reasoning>Dinamica de juego repetido donde el encuentro entre pares ensena la norma.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor fraccion de cooperadores facilita la ensenanza y conversion de otros.</isee:polarity_reasoning>
+					<from>Fraccion_Cooperadores_C</from>
+					<to>tasa_cambio_hacia_cooperacion</to>
+				</connector>
+				<connector uid="358" polarity="+" isee:polarity_placement="outside" angle="239.744">
+					<isee:documentation>Reasoning:
+La ventaja economica empuja a los recolectores a imitar al cooperador.
+
+Polarity Reasoning: 
+A mayor ventaja de cooperar, mas desertores abandonan las practicas daninas.</isee:documentation>
+					<isee:reasoning>La ventaja economica empuja a los recolectores a imitar al cooperador.</isee:reasoning>
+					<isee:polarity_reasoning>A mayor ventaja de cooperar, mas desertores abandonan las practicas daninas.</isee:polarity_reasoning>
+					<from>diferencial_beneficio_relativo</from>
+					<to>tasa_cambio_hacia_cooperacion</to>
+				</connector>
+				<connector uid="359" polarity="+" isee:polarity_placement="outside" angle="54.5445">
+					<isee:documentation>Reasoning:
+Velocidad con que la codicia se propaga por imitacion de rentas faciles.
+
+Polarity Reasoning: 
+Mayor velocidad acelera la desercion si las multas no son creibles.</isee:documentation>
+					<isee:reasoning>Velocidad con que la codicia se propaga por imitacion de rentas faciles.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor velocidad acelera la desercion si las multas no son creibles.</isee:polarity_reasoning>
+					<from>
+						<alias uid="360"/>
+					</from>
+					<to>tasa_cambio_hacia_desercion</to>
+				</connector>
+				<connector uid="361" polarity="+" isee:polarity_placement="outside" angle="40">
+					<isee:documentation>Reasoning:
+Poblacion vulnerable de cooperadores que puede verse tentada a desertar.
+
+Polarity Reasoning: 
+Mayor base cooperadora expone agentes susceptibles al desencanto.</isee:documentation>
+					<isee:reasoning>Poblacion vulnerable de cooperadores que puede verse tentada a desertar.</isee:reasoning>
+					<isee:polarity_reasoning>Mayor base cooperadora expone agentes susceptibles al desencanto.</isee:polarity_reasoning>
+					<from>Fraccion_Cooperadores_C</from>
+					<to>tasa_cambio_hacia_desercion</to>
+				</connector>
+				<connector uid="362" polarity="-" isee:polarity_placement="outside" angle="264.289">
+					<isee:documentation>Reasoning:
+La desventaja de ser cooperador empuja hacia la tragedia de los comunes.
+
+Polarity Reasoning: 
+A menor ventaja de cooperar (o mayor ventaja de desertar), mayor desercion.</isee:documentation>
+					<isee:reasoning>La desventaja de ser cooperador empuja hacia la tragedia de los comunes.</isee:reasoning>
+					<isee:polarity_reasoning>A menor ventaja de cooperar (o mayor ventaja de desertar), mayor desercion.</isee:polarity_reasoning>
+					<from>
+						<alias uid="363"/>
+					</from>
+					<to>tasa_cambio_hacia_desercion</to>
+				</connector>
+				<aux x="1903.13" y="1213.5" name="umbral baja densidad"/>
+				<aux x="1927.13" y="1414.5" name="factor densidad ref"/>
+				<aux x="1720.13" y="1463.5" name="factor densidad segura"/>
+				<aux x="1566.13" y="1577.5" name="perdida destructiva deseada"/>
+				<aux x="1654.13" y="1746.5" name="perdida total deseada"/>
+				<aux x="1388.13" y="1737.5" name="factor control salida"/>
+				<connector uid="365" angle="150.223">
+					<from>perdida_destructiva_deseada</from>
+					<to>mortalidad_nidos_destructiva_mdestr</to>
+				</connector>
+				<connector uid="366" angle="140.474">
+					<from>factor_control_salida</from>
+					<to>mortalidad_nidos_destructiva_mdestr</to>
+				</connector>
+				<connector uid="367" angle="139.731">
+					<from>factor_control_salida</from>
+					<to>tasa_cosecha_total_h</to>
+				</connector>
+				<connector uid="368" angle="147.882">
+					<from>factor_densidad_segura</from>
+					<to>cpue_c</to>
+				</connector>
+				<connector uid="369" angle="143.173">
+					<from>factor_densidad_segura</from>
+					<to>cpue_d</to>
+				</connector>
+				<connector uid="370" angle="235.831">
+					<from>
+						<alias uid="325"/>
+					</from>
+					<to>factor_control_salida</to>
+				</connector>
+				<connector uid="371" angle="178.062">
+					<from>perdida_total_deseada</from>
+					<to>factor_control_salida</to>
+				</connector>
+				<connector uid="372" angle="297.811">
+					<from>r_ref</from>
+					<to>factor_densidad_ref</to>
+				</connector>
+				<connector uid="373" angle="276.809">
+					<from>umbral_baja_densidad</from>
+					<to>factor_densidad_ref</to>
+				</connector>
+				<connector uid="374" angle="319.574">
+					<from>
+						<alias uid="254"/>
+					</from>
+					<to>factor_densidad_ref</to>
+				</connector>
+				<connector uid="375" angle="256.701">
+					<from>
+						<alias uid="325"/>
+					</from>
+					<to>factor_densidad_segura</to>
+				</connector>
+				<connector uid="376" angle="283.554">
+					<from>r_ref</from>
+					<to>factor_densidad_segura</to>
+				</connector>
+				<connector uid="377" angle="223.122">
+					<from>
+						<alias uid="254"/>
+					</from>
+					<to>factor_densidad_segura</to>
+				</connector>
+				<connector uid="378" angle="233.796">
+					<from>umbral_baja_densidad</from>
+					<to>factor_densidad_segura</to>
+				</connector>
+				<connector uid="379" angle="193.318">
+					<from>factor_densidad_ref</from>
+					<to>factor_densidad_segura</to>
+				</connector>
+				<connector uid="380" angle="334.355">
+					<from>cosecha_deseada</from>
+					<to>perdida_destructiva_deseada</to>
+				</connector>
+				<connector uid="381" angle="350.432">
+					<from>frac_destructiva</from>
+					<to>perdida_destructiva_deseada</to>
+				</connector>
+				<connector uid="382" angle="297.963">
+					<from>
+						<alias uid="174"/>
+					</from>
+					<to>perdida_destructiva_deseada</to>
+				</connector>
+				<connector uid="383" angle="277.357">
+					<from>
+						<alias uid="176"/>
+					</from>
+					<to>perdida_destructiva_deseada</to>
+				</connector>
+				<connector uid="384" angle="242.412">
+					<from>
+						<alias uid="325"/>
+					</from>
+					<to>perdida_destructiva_deseada</to>
+				</connector>
+				<connector uid="385" angle="328.838">
+					<from>cosecha_deseada</from>
+					<to>perdida_total_deseada</to>
+				</connector>
+				<connector uid="386" angle="297.506">
+					<from>perdida_destructiva_deseada</from>
+					<to>perdida_total_deseada</to>
+				</connector>
+				<stacked_container uid="387" x="231.13" y="2114.5" width="600" height="500">
+					<graph width="600" height="500" type="time_series" comparative="true" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name="Biomasa_Colonias_R"/>
+						</plot>
+						<isee:confidence_intervals include_mean="false">
+							<isee:confidence_interval>0</isee:confidence_interval>
+							<isee:confidence_interval>0.5</isee:confidence_interval>
+							<isee:confidence_interval>0.95</isee:confidence_interval>
+						</isee:confidence_intervals>
+					</graph>
+				</stacked_container>
+				<stacked_container uid="388" x="225.13" y="2684.5" width="600" height="500">
+					<graph width="600" height="500" type="time_series" comparative="true" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name="Fraccion_Cooperadores_C"/>
+						</plot>
+						<isee:confidence_intervals include_mean="false">
+							<isee:confidence_interval>0</isee:confidence_interval>
+							<isee:confidence_interval>0.5</isee:confidence_interval>
+							<isee:confidence_interval>0.95</isee:confidence_interval>
+						</isee:confidence_intervals>
+					</graph>
+				</stacked_container>
+				<stacked_container uid="389" x="1212.13" y="183.5">
+					<graph width="350" height="250" comparative="true" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name="Biomasa_Colonias_R"/>
+						</plot>
+					</graph>
+					<graph width="350" height="250" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<isee:data name="Ostrom Completo"/>
+						</plot>
+					</graph>
+					<graph width="350" height="250" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true"/>
+					</graph>
+					<graph width="350" height="250" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true"/>
+					</graph>
+					<graph width="350" height="250" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true"/>
+					</graph>
+				</stacked_container>
+				<stacked_container uid="390" x="1617.13" y="183.5">
+					<graph width="350" height="250" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true"/>
+					</graph>
+				</stacked_container>
+				<stacked_container uid="391" x="2022.13" y="186.5">
+					<graph width="350" height="250" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true"/>
+					</graph>
+				</stacked_container>
+				<stacked_container uid="392" x="2427.13" y="188.5">
+					<graph width="350" height="250" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true"/>
+					</graph>
+				</stacked_container>
+				<stacked_container uid="393" x="1490.13" y="478.5">
+					<graph width="350" height="250" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true"/>
+					</graph>
+				</stacked_container>
+				<stacked_container uid="394" x="1895.13" y="481.5">
+					<graph width="350" height="250" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true"/>
+					</graph>
+				</stacked_container>
+				<stacked_container uid="395" x="2300.13" y="483.5">
+					<graph width="350" height="250" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true"/>
+					</graph>
+				</stacked_container>
+				<aux x="1122.13" y="1486.5" name="longevidad colonia"/>
+				<aux x="1265.13" y="1501.5" name="tasa mortalidad natural"/>
+				<aux x="1050.13" y="1313.5" name="frac cultivos rechazados"/>
+				<aux x="1125.13" y="1144.5" name="intensidad plaguicida cultivo"/>
+				<aux x="888.13" y="1905.5" name="frac destructiva excavacion"/>
+				<aux x="1701.13" y="1905.5" name="frac paisaje rtq"/>
+				<aux x="885.13" y="1157.5" name="incremento destructivo rtq"/>
+				<aux x="1901.13" y="1478.5" name="procesamiento hongo g dia"/>
+				<aux x="1628.13" y="1385.5" name="obreras subcolonia"/>
+				<aux x="1746.13" y="1539.5" name="dias por ano"/>
+				<aux x="1641.13" y="1467.5" name="g por kg"/>
+				<aux x="1778.13" y="1395.5" name="tasa forrajeo obrera"/>
+				<aux x="1826.13" y="1694.5" name="tasa forrajeo referencia"/>
+				<aux x="1837.13" y="1545.5" name="factor hongo"/>
+				<aux x="1093.13" y="2212.5" name="inicio pulso alados"/>
+				<aux x="1248.13" y="2099.5" name="duracion ventana alados"/>
+				<aux x="951.13" y="2063.5" name="periodo anual"/>
+				<aux x="955.13" y="2326.5" name="amplitud estacional"/>
+				<aux x="1103.13" y="2063.5" name="fase estacional"/>
+				<aux x="1007.13" y="2188.5" name="factor estacional"/>
+				<aux x="1398.13" y="1233.5" name="anio boom gastronomico"/>
+				<aux x="1318.13" y="1807.5" name="contraccion idoneidad max"/>
+				<aux x="1430.13" y="1677.5" name="horizonte proyeccion"/>
+				<aux x="1428.13" y="1627.5" name="periodo sequia"/>
+				<aux x="1260.13" y="1600.5" name="fase sequia"/>
+				<aux x="1404.13" y="1558.5" name="indice sequia"/>
+				<aux x="1280.13" y="1662.5" name="multiplicador climatico"/>
+				<aux x="1078.13" y="1556.5" name="frac zona periurbana"/>
+				<aux x="957.13" y="1485.5" name="prob contaminacion"/>
+				<aux x="948.13" y="1622.5" name="riesgo inocuidad"/>
+				<aux x="1383.13" y="1058.5" name="efectividad trazabilidad"/>
+				<aux x="1641.13" y="1149.5" name="peso penalidad inocuidad"/>
+				<connector uid="396" angle="69.353">
+					<from>amplitud_estacional</from>
+					<to>factor_estacional</to>
+				</connector>
+				<connector uid="397" angle="232.476">
+					<from>fase_estacional</from>
+					<to>factor_estacional</to>
+				</connector>
+				<connector uid="398" angle="294.132">
+					<from>periodo_anual</from>
+					<to>factor_estacional</to>
+				</connector>
+				<connector uid="399" angle="291.471">
+					<from>tasa_forrajeo_obrera</from>
+					<to>factor_hongo</to>
+				</connector>
+				<connector uid="400" angle="85.7778">
+					<from>tasa_forrajeo_referencia</from>
+					<to>factor_hongo</to>
+				</connector>
+				<connector uid="401" angle="86.1604">
+					<from>inicio_pulso_alados</from>
+					<to>fase_estacional</to>
+				</connector>
+				<connector uid="402" angle="166.057">
+					<from>duracion_ventana_alados</from>
+					<to>fase_estacional</to>
+				</connector>
+				<connector uid="403" angle="0">
+					<from>periodo_anual</from>
+					<to>fase_estacional</to>
+				</connector>
+				<connector uid="404" angle="16.2602">
+					<from>fase_sequia</from>
+					<to>indice_sequia</to>
+				</connector>
+				<connector uid="405" angle="109.179">
+					<from>periodo_sequia</from>
+					<to>indice_sequia</to>
+				</connector>
+				<connector uid="406" angle="104.685">
+					<from>contraccion_idoneidad_max</from>
+					<to>multiplicador_climatico</to>
+				</connector>
+				<connector uid="407" angle="174.289">
+					<from>horizonte_proyeccion</from>
+					<to>multiplicador_climatico</to>
+				</connector>
+				<connector uid="408" angle="219.987">
+					<from>indice_sequia</from>
+					<to>multiplicador_climatico</to>
+				</connector>
+				<connector uid="409" angle="206.917">
+					<from>frac_zona_periurbana</from>
+					<to>riesgo_inocuidad</to>
+				</connector>
+				<connector uid="410" angle="266.241">
+					<from>prob_contaminacion</from>
+					<to>riesgo_inocuidad</to>
+				</connector>
+				<connector uid="411" angle="145.989">
+					<from>procesamiento_hongo_g_dia</from>
+					<to>tasa_forrajeo_obrera</to>
+				</connector>
+				<connector uid="412" angle="77.4712">
+					<from>dias_por_ano</from>
+					<to>tasa_forrajeo_obrera</to>
+				</connector>
+				<connector uid="413" angle="27.7241">
+					<from>g_por_kg</from>
+					<to>tasa_forrajeo_obrera</to>
+				</connector>
+				<connector uid="414" angle="356.186">
+					<from>obreras_subcolonia</from>
+					<to>tasa_forrajeo_obrera</to>
+				</connector>
+				<connector uid="415" angle="354.012">
+					<from>longevidad_colonia</from>
+					<to>tasa_mortalidad_natural</to>
+				</connector>
+				<connector uid="416" angle="144.12">
+					<from>multiplicador_climatico</from>
+					<to>tasa_regeneracion_freg</to>
+				</connector>
+				<connector uid="417" angle="163.346">
+					<from>factor_hongo</from>
+					<to>tasa_regeneracion_freg</to>
+				</connector>
+				<connector uid="419" angle="105.865">
+					<from>frac_destructiva_excavacion</from>
+					<to>frac_destructiva_max</to>
+				</connector>
+				<connector uid="420" angle="144.84">
+					<from>frac_paisaje_rtq</from>
+					<to>frac_destructiva_max</to>
+				</connector>
+				<connector uid="421" angle="88.2438">
+					<from>incremento_destructivo_rtq</from>
+					<to>frac_destructiva_max</to>
+				</connector>
+				<connector uid="422" angle="128.86">
+					<from>tasa_mortalidad_natural</from>
+					<to>mortalidad_equilibrio</to>
+				</connector>
+				<connector uid="423" angle="160.443">
+					<from>riesgo_inocuidad</from>
+					<to>penalidad_desertor_sello</to>
+				</connector>
+				<connector uid="424" angle="203.113">
+					<from>peso_penalidad_inocuidad</from>
+					<to>penalidad_desertor_sello</to>
+				</connector>
+				<connector uid="425" angle="10.8295">
+					<from>tasa_mortalidad_natural</from>
+					<to>perdida_destructiva_deseada</to>
+				</connector>
+				<connector uid="426" angle="159.951">
+					<from>riesgo_inocuidad</from>
+					<to>prima_cooperador_sello</to>
+				</connector>
+				<connector uid="427" angle="203.491">
+					<from>efectividad_trazabilidad</from>
+					<to>prima_cooperador_sello</to>
+				</connector>
+				<connector uid="428" angle="140.528">
+					<from>intensidad_plaguicida_cultivo</from>
+					<to>tasa_plaguicidas_agricolas</to>
+				</connector>
+				<connector uid="429" angle="125.948">
+					<from>frac_cultivos_rechazados</from>
+					<to>tasa_plaguicidas_agricolas</to>
+				</connector>
+				<connector uid="430" angle="138.585">
+					<from>anio_boom_gastronomico</from>
+					<to>tiempo_shock</to>
+				</connector>
+				<connector uid="431" angle="119.702">
+					<from>inicio_pulso_alados</from>
+					<to>tiempo_shock</to>
+				</connector>
+				<stacked_container uid="432" x="32.13" y="3254.5" width="600" height="500">
+					<graph width="600" height="500" type="time_series" comparative="true" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name="Esfuerzo_Recolectores_E"/>
+						</plot>
+						<isee:confidence_intervals include_mean="false">
+							<isee:confidence_interval>0</isee:confidence_interval>
+							<isee:confidence_interval>0.5</isee:confidence_interval>
+							<isee:confidence_interval>0.95</isee:confidence_interval>
+						</isee:confidence_intervals>
+					</graph>
+				</stacked_container>
+				<aux x="1574.85" y="2177.94" name="pol tope cosecha"/>
+				<aux x="1811.92" y="2069.83" name="tasa extraccion max"/>
+				<aux x="1459.13" y="2082.5" name="activa tope"/>
+				<aux x="1347.13" y="1926.5" name="cosecha sin tope"/>
+				<aux x="1707.13" y="1962.5" name="tope cosecha kg"/>
+				<aux x="1544.13" y="2015.5" name="factor tope"/>
+				<connector uid="433" angle="140.488">
+					<from>pol_tope_cosecha</from>
+					<to>activa_tope</to>
+				</connector>
+				<connector uid="434" angle="325.863">
+					<from>tiempo_inicio_politicas</from>
+					<to>activa_tope</to>
+				</connector>
+				<connector uid="435" angle="310.632">
+					<from>Esfuerzo_Recolectores_E</from>
+					<to>cosecha_sin_tope</to>
+				</connector>
+				<connector uid="436" angle="351.009">
+					<from>
+						<alias uid="230"/>
+					</from>
+					<to>cosecha_sin_tope</to>
+				</connector>
+				<connector uid="437" angle="317.06">
+					<from>
+						<alias uid="258"/>
+					</from>
+					<to>cosecha_sin_tope</to>
+				</connector>
+				<connector uid="438" angle="319.799">
+					<from>
+						<alias uid="260"/>
+					</from>
+					<to>cosecha_sin_tope</to>
+				</connector>
+				<connector uid="439" angle="324.379">
+					<from>fraccion_santuario_efectiva</from>
+					<to>cosecha_sin_tope</to>
+				</connector>
+				<connector uid="440" angle="37.6174">
+					<from>factor_estacional</from>
+					<to>cosecha_sin_tope</to>
+				</connector>
+				<connector uid="441" angle="38.2464">
+					<from>activa_tope</from>
+					<to>factor_tope</to>
+				</connector>
+				<connector uid="442" angle="198.012">
+					<from>tope_cosecha_kg</from>
+					<to>factor_tope</to>
+				</connector>
+				<connector uid="443" angle="335.688">
+					<from>cosecha_sin_tope</from>
+					<to>factor_tope</to>
+				</connector>
+				<connector uid="444" angle="134.315">
+					<from>tasa_extraccion_max</from>
+					<to>tope_cosecha_kg</to>
+				</connector>
+				<connector uid="445" angle="295.677">
+					<from>Percepcion_Escasez_Autoridad_Pperc</from>
+					<to>tope_cosecha_kg</to>
+				</connector>
+				<connector uid="446" angle="156.767">
+					<from>cosecha_sin_tope</from>
+					<to>cosecha_deseada</to>
+				</connector>
+				<connector uid="447" angle="160.736">
+					<from>factor_tope</from>
+					<to>cosecha_deseada</to>
+				</connector>
+				<alias font_style="italic" uid="191" x="701.13" y="535.5" width="18" height="18">
+					<of>e_inicial</of>
+				</alias>
+				<alias font_style="italic" uid="167" x="1090.13" y="467.5" width="18" height="18">
+					<of>c_inicial</of>
+				</alias>
+				<alias font_style="italic" uid="201" x="1010.13" y="847.5" width="18" height="18">
+					<of>c_inicial</of>
+				</alias>
+				<alias font_style="italic" uid="322" x="797.13" y="1418.5" width="18" height="18">
+					<of>c_inicial</of>
+				</alias>
+				<alias font_style="italic" uid="187" x="637.13" y="580.5" width="18" height="18">
+					<of>p_base</of>
+				</alias>
+				<alias font_style="italic" uid="193" x="958.13" y="900.5" width="18" height="18">
+					<of>p_base</of>
+				</alias>
+				<alias font_style="italic" uid="281" x="175.13" y="129.5" width="18" height="18">
+					<of>p_base</of>
+				</alias>
+				<alias font_style="italic" uid="184" x="1149.13" y="556.5" width="18" height="18">
+					<of>r_allee</of>
+				</alias>
+				<alias font_style="italic" uid="236" x="602.13" y="320.5" width="18" height="18">
+					<of>r_allee</of>
+				</alias>
+				<alias font_style="italic" uid="182" x="1228.13" y="566.5" width="18" height="18">
+					<of>k_capacidad</of>
+				</alias>
+				<alias font_style="italic" uid="254" x="1837.13" y="1336.5" width="18" height="18">
+					<of>beta_hiperestabilidad</of>
+				</alias>
+				<alias font_style="italic" uid="165" x="1012.13" y="449.5" width="18" height="18">
+					<of>q_base</of>
+				</alias>
+				<alias font_style="italic" uid="195" x="1135.13" y="974.5" width="18" height="18">
+					<of>q_base</of>
+				</alias>
+				<alias font_style="italic" uid="238" x="699.13" y="918.5" width="18" height="18">
+					<of>q_base</of>
+				</alias>
+				<alias font_style="italic" uid="248" x="878.13" y="660.5" width="18" height="18">
+					<of>q_base</of>
+				</alias>
+				<alias font_style="italic" uid="198" x="943.13" y="847.5" width="18" height="18">
+					<of>theta_c</of>
+				</alias>
+				<alias font_style="italic" uid="240" x="742.13" y="924.5" width="18" height="18">
+					<of>theta_c</of>
+				</alias>
+				<alias font_style="italic" uid="250" x="725.13" y="799.5" width="18" height="18">
+					<of>theta_d</of>
+				</alias>
+				<alias font_style="italic" uid="265" x="811.13" y="1510.5" width="18" height="18">
+					<of>frac_destructiva_max</of>
+				</alias>
+				<alias font_style="italic" uid="174" x="1153.13" y="807.5" width="18" height="18">
+					<of>factor_dano_nido</of>
+				</alias>
+				<alias font_style="italic" uid="176" x="1451.13" y="747.5" width="18" height="18">
+					<of>tasa_plaguicidas_agricolas</of>
+				</alias>
+				<alias font_style="italic" uid="301" x="82.13" y="985.5" width="18" height="18">
+					<of>tau_esfuerzo</of>
+				</alias>
+				<alias font_style="italic" uid="308" x="552.13" y="782.5" width="18" height="18">
+					<of>tau_esfuerzo</of>
+				</alias>
+				<alias font_style="italic" uid="204" x="1409.13" y="821.5" width="18" height="18">
+					<of>tasa_erosion_base</of>
+				</alias>
+				<alias font_style="italic" uid="312" x="1328.13" y="1310.5" width="18" height="18">
+					<of>tasa_erosion_base</of>
+				</alias>
+				<alias font_style="italic" uid="360" x="770.13" y="1344.5" width="18" height="18">
+					<of>omega_replicador</of>
+				</alias>
+				<alias font_style="italic" uid="189" x="669.13" y="730.5" width="18" height="18">
+					<of>demanda_normal</of>
+				</alias>
+				<alias font_style="italic" uid="298" x="233.13" y="350.5" width="18" height="18">
+					<of>costo_unitario_esfuerzo</of>
+				</alias>
+				<alias font_style="italic" uid="345" x="643.13" y="1072.5" width="18" height="18">
+					<of>costo_unitario_esfuerzo</of>
+				</alias>
+				<alias font_style="italic" uid="351" x="817.13" y="967.5" width="18" height="18">
+					<of>costo_unitario_esfuerzo</of>
+				</alias>
+				<alias font_style="italic" uid="218" x="114.13" y="1436.5" width="18" height="18">
+					<of>activa_sello</of>
+				</alias>
+				<alias font_style="italic" uid="258" x="546.13" y="1180.5" width="18" height="18">
+					<of>cpue_c</of>
+				</alias>
+				<alias font_style="italic" uid="260" x="460.13" y="1175.5" width="18" height="18">
+					<of>cpue_d</of>
+				</alias>
+				<alias font_style="italic" uid="303" x="275.13" y="787.5" width="18" height="18">
+					<of>margen_relativo</of>
+				</alias>
+				<alias font_style="italic" uid="310" x="538.13" y="931.5" width="18" height="18">
+					<of>margen_relativo</of>
+				</alias>
+				<alias font_style="italic" uid="363" x="825.13" y="1198.5" width="18" height="18">
+					<of>diferencial_beneficio_relativo</of>
+				</alias>
+				<alias font_style="italic" uid="292" x="64.1073" y="706.5" width="18" height="18">
+					<of>tasa_cosecha_total_h</of>
+				</alias>
+				<alias font_style="italic" uid="325" x="1764.38" y="1107.25" width="67.5" height="52.5">
+					<of>Biomasa_Colonias_R</of>
+				</alias>
+				<alias font_style="italic" uid="295" x="310.63" y="647" width="45" height="35">
+					<of>Esfuerzo_Recolectores_E</of>
+				</alias>
+				<alias font_style="italic" uid="290" x="261.63" y="578" width="45" height="35">
+					<of>Percepcion_Precio_P</of>
+				</alias>
+				<alias font_style="italic" uid="316" x="1266.63" y="1242" width="45" height="35">
+					<of>Percepcion_Precio_P</of>
+				</alias>
+				<alias font_style="italic" uid="341" x="640.63" y="783" width="45" height="35">
+					<of>Percepcion_Precio_P</of>
+				</alias>
+				<alias font_style="italic" uid="347" x="821.63" y="1029" width="45" height="35">
+					<of>Percepcion_Precio_P</of>
+				</alias>
+				<alias font_style="italic" uid="230" x="357.63" y="1756" width="45" height="35">
+					<of>Fraccion_Cooperadores_C</of>
+				</alias>
+				<alias font_style="italic" uid="364" x="837.13" y="343.5" width="18" height="18">
+					<of>cosecha_deseada</of>
+				</alias>
+			</view>
+		</views>
+	</model>
+</xmile>
+
