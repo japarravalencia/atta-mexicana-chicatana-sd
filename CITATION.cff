@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this replication package or interactive simulator, please cite it as below."
+title: "navyINFORME TÉCNICO DE CONSULTORÍA ESTRATÉGICA\\ 0.2cm Modelado Socio-Ecológico, Bioeconomía y Gobernanza Polícéntrica para el Manejo Sostenible de Atta mexicana (Chicatana) en Mesoamérica"
+type: software
+authors:
+  - name: "Jorge Andrick Parra Valencia"
+    affiliation: "Faculty of Engineering, Universidad Autónoma de Bucaramanga (UNAB), Bucaramanga, Colombia"
+  - name: "Yudy Mariana Alfaro Wisaquillo"
+    affiliation: "Faculty of Engineering, Universidad Autónoma de Bucaramanga (UNAB), Bucaramanga, Colombia"
+version: "1.1.0"
+date-released: "2026-11-30"
