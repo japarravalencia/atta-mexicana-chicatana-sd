@@ -1,0 +1,24 @@
+{
+  "title": "Replication Package & Interactive Simulator: navyINFORME TÉCNICO DE CONSULTORÍA ESTRATÉGICA\\\\ 0.2cm Modelado Socio-Ecológico, Bioeconomía y Gobernanza Polícéntrica para el Manejo Sostenible de Atta mexicana (Chicatana) en Mesoamérica",
+  "upload_type": "software",
+  "description": "Open-science replication archive and interactive RK4 flight simulator accompanying the study submitted to Human Ecology.",
+  "creators": [
+    {
+      "name": "Jorge Andrick Parra Valencia",
+      "affiliation": "Faculty of Engineering, Universidad Autónoma de Bucaramanga (UNAB), Bucaramanga, Colombia"
+    },
+    {
+      "name": "Yudy Mariana Alfaro Wisaquillo",
+      "affiliation": "Faculty of Engineering, Universidad Autónoma de Bucaramanga (UNAB), Bucaramanga, Colombia"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "System Dynamics",
+    "Open Science",
+    "RK4 Simulator",
+    "Human Ecology"
+  ],
+  "publication_date": "2026-11-30"
+}
